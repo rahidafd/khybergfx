@@ -7,7 +7,7 @@ Website for Khyber Graphics, a printing and design shop in Sufaid Dheri, Peshawa
 2. Read `docs/business-brief.md` before writing any copy, prices or claims.
 3. Work on one sub-phase only. Before stopping, update `docs/PROGRESS.md` and commit.
 
-The full plan is in `~/.claude/plans/bonjour-yeah-hey-claude-breezy-wirth-of-b1910be2-b8a0-443e-bd1d-58127e6d63d3.md`.
+The full plan is in `docs/PLAN.md` (a copy of `~/.claude/plans/bonjour-yeah-hey-claude-breezy-wirth-of-b1910be2-b8a0-443e-bd1d-58127e6d63d3.md`).
 
 ## Commits
 - Author every commit as `Rahid Ullah <rahidullahafd111@gmail.com>`. The repo-local git config already sets this.

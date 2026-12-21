@@ -6,7 +6,7 @@ Update this file and commit before ending every session.
 | Sub-phase | State | Notes |
 |---|---|---|
 | 0.1 Set up the project | Done | Branch `phase-0/setup`. Notes files written, GitHub push works, Vercel linked. |
-| 0.2 Study (REA) | Not started | Needs a fresh session with the `rea` MCP loaded. |
+| 0.2 Study (REA) | Done | `design/study.md`: current site + printing.com.pk, customprint.pk, colourcrushco.com. |
 | 0.3 Audit | Not started | |
 | 1 Business brief with Rahid | Not started | |
 | 2–8 | Not started | See the plan. |
@@ -21,4 +21,12 @@ Update this file and commit before ending every session.
 ## Next steps
 1. ~~Link Vercel.~~ Done on 2026-12-21: linked to `rahidullahafd111-5255s-projects/khybergfx` (`.vercel/` and `.env.local` are gitignored and stay local).
 2. ~~Rahid: approve the first push to GitHub.~~ Done on 2026-12-21: branch `phase-0/setup` is pushed and GitHub sign-in is saved. If the browser sign-in fails again, use `git -c credential.gitHubAuthModes=device -c credential.guiPrompt=false push`, which prints the device code in the terminal.
-3. Start 0.2 in a fresh session.
+3. ~~Start 0.2.~~ Done on 2026-12-21. See `design/study.md`.
+4. Start 0.3 (Audit) in a fresh session: `/hallmark audit`, `/design-slop`, `sloplint.mjs`, `anti-slop-gate.mjs` on `khyber-graphics.html` → `design/audit.md`.
+
+## Findings from 0.2 (2026-12-21)
+- The current site has **no `tel:` link**, and its schema lacks `openingHours`, `geo`, `url`, `logo` and `image`. There is no `og:image`.
+- The current site **does** embed a Google map in the footer (lazy iframe). The plan said it didn't. The rebuild should load the map only on tap.
+- Most text on the current site is 9–12 px.
+- printing.com.pk carries hidden casino spam (a hacked WordPress). Keep our stack plugin-free.
+- colourcrushco.com runs on Next.js, which confirms the target stack works for this market.
