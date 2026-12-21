@@ -7,7 +7,7 @@ Update this file and commit before ending every session.
 |---|---|---|
 | 0.1 Set up the project | Done | Branch `phase-0/setup`. Notes files written, GitHub push works, Vercel linked. |
 | 0.2 Study (REA) | Done | `design/study.md`: current site + printing.com.pk, customprint.pk, colourcrushco.com. |
-| 0.3 Audit | Not started | |
+| 0.3 Audit | Done | `design/audit.md`: 22-item ranked punch list (2 Critical, 7 Major, 7 Moderate, 6 Minor). |
 | 1 Business brief with Rahid | Not started | |
 | 2–8 | Not started | See the plan. |
 
@@ -22,7 +22,9 @@ Update this file and commit before ending every session.
 1. ~~Link Vercel.~~ Done on 2026-12-21: linked to `rahidullahafd111-5255s-projects/khybergfx` (`.vercel/` and `.env.local` are gitignored and stay local).
 2. ~~Rahid: approve the first push to GitHub.~~ Done on 2026-12-21: branch `phase-0/setup` is pushed and GitHub sign-in is saved. If the browser sign-in fails again, use `git -c credential.gitHubAuthModes=device -c credential.guiPrompt=false push`, which prints the device code in the terminal.
 3. ~~Start 0.2.~~ Done on 2026-12-21. See `design/study.md`.
-4. Start 0.3 (Audit) in a fresh session: `/hallmark audit`, `/design-slop`, `sloplint.mjs`, `anti-slop-gate.mjs` on `khyber-graphics.html` → `design/audit.md`.
+4. ~~Start 0.3 (Audit).~~ Done on 2026-12-21. See `design/audit.md`.
+5. Phase 1 (business brief with Rahid) in a fresh session. Also bring up audit item 15: pick one address format, and confirm whether the postcode 25001 belongs in it.
+6. Before Phase 7: ask Rahid whether to install `puppeteer-core` so Hallmark's `sloplint --render` tier can run.
 
 ## Findings from 0.2 (2026-12-21)
 - The current site has **no `tel:` link**, and its schema lacks `openingHours`, `geo`, `url`, `logo` and `image`. There is no `og:image`.
@@ -30,3 +32,11 @@ Update this file and commit before ending every session.
 - Most text on the current site is 9–12 px.
 - printing.com.pk carries hidden casino spam (a hacked WordPress). Keep our stack plugin-free.
 - colourcrushco.com runs on Next.js, which confirms the target stack works for this market.
+
+## Findings from 0.3 (2026-12-21)
+- **Tools:** sloplint gave 15 FAIL, 144 REFLEX and 13 WARN; anti-slop-gate gave 13 violations. Hallmark's `--render` tier did not run (`puppeteer-core` is not installed), so Browser pane screenshots at 1280 and 375 px stood in.
+- **Critical:** most text is 9 to 12 px (6 px at the smallest), and the phone number opens WhatsApp because there is no `tel:` link.
+- **Major:** generated imagery, no prices, hours or reviews, script taglines and tracked capitals, banned fonts, 4.6 MB of image sheets plus a map that loads with the page, schema gaps, and 717 words with 11 equal cards.
+- **Verdict:** only a full redesign settles it, which matches the Phase 3 rebuild.
+- The address on the site ("Shop# 5 … 25001, Pakistan") differs from the brief. Settle it in Phase 1.
+- The linter record is in `.hallmark/` (gitignored). The rebuild can check it kept every link and field with `sloplint --kept`.
