@@ -8,7 +8,7 @@ Update this file and commit before ending every session.
 | 0.1 Set up the project | Done | Branch `phase-0/setup`. Notes files written, GitHub push works, Vercel linked. |
 | 0.2 Study (REA) | Done | `design/study.md`: current site + printing.com.pk, customprint.pk, colourcrushco.com. |
 | 0.3 Audit | Done | `design/audit.md`: 22-item ranked punch list (2 Critical, 7 Major, 7 Moderate, 6 Minor). |
-| 1 Business brief with Rahid | Not started | |
+| 1 Business brief with Rahid | In progress | Branch `phase-1/brief`. Address, owner, delivery and payment decided. Waiting for prices, turnaround, online-apply portals, design packages, story and claims. `docs/audit-business.md` drafted. |
 | 2–8 | Not started | See the plan. |
 
 ## Findings from 0.1 (2026-12-21)
@@ -23,7 +23,7 @@ Update this file and commit before ending every session.
 2. ~~Rahid: approve the first push to GitHub.~~ Done on 2026-12-21: branch `phase-0/setup` is pushed and GitHub sign-in is saved. If the browser sign-in fails again, use `git -c credential.gitHubAuthModes=device -c credential.guiPrompt=false push`, which prints the device code in the terminal.
 3. ~~Start 0.2.~~ Done on 2026-12-21. See `design/study.md`.
 4. ~~Start 0.3 (Audit).~~ Done on 2026-12-21. See `design/audit.md`.
-5. Phase 1 (business brief with Rahid) in a fresh session. Also bring up audit item 15: pick one address format, and confirm whether the postcode 25001 belongs in it.
+5. Phase 1: Rahid is filling in batch 2 (sections A to F: cash on delivery vs pickup only, prices and turnaround, online-apply portals and documents, design packages, year opened and story, claims to avoid). Put the answers in `docs/business-brief.md`, then mark Phase 1 done. Audit item 15 (address) is settled.
 6. Before Phase 7: ask Rahid whether to install `puppeteer-core` so Hallmark's `sloplint --render` tier can run.
 
 ## Findings from 0.2 (2026-12-21)

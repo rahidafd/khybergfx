@@ -4,15 +4,15 @@ This is the single source of truth for facts used on the site. Anything marked *
 
 ## Name, address and phone (keep identical everywhere)
 - **Name:** Khyber Graphics
-- **Address:** Shop #5, Mohallah Landi Kandi Bazar, Sufaid Dheri, Peshawar
+- **Address:** Shop #5, Mohallah Landi Kandi Bazar, Sufaid Dheri, Peshawar 25001, Pakistan (format agreed with Rahid on 2026-12-21; use this exact string everywhere)
 - **WhatsApp / phone:** 0332 9307788 (`+92 332 9307788`, `wa.me/923329307788`)
 - **Hours:** daily, 9 AM–9:30 PM
 - **Coordinates:** 33.97826, 71.49041
 - **Profiles:** Facebook https://www.facebook.com/KhyberGFX/ · Instagram https://www.instagram.com/khyber_graphics/ · Google Business Profile: TBD (link)
-- ⚠️ The Facebook page shows the address in a different format from Google Maps. Agree on one format and update Facebook to match. TBD.
+- ⚠️ The Facebook page and Google Maps show the address in other formats. Rahid updates both to the agreed string above (see `docs/audit-business.md`).
 
 ## Owner
-- **Name:** Rahid Ullah. Use of name and photo on the site: TBD.
+- **Name:** Rahid Ullah. **Not shown on the site:** no owner name and no photo (Rahid's decision, 2026-12-21). Blog posts are credited to Khyber Graphics as the author.
 - **Years in business and story:** TBD.
 
 ## Services (from the current site)
@@ -40,8 +40,8 @@ This is the single source of truth for facts used on the site. Anything marked *
 - Packages and prices: TBD
 
 ## Delivery and payment
-- Delivery areas: TBD
-- Payment methods: TBD
+- Delivery: **pickup at the shop** for printed work; **digital files** (WhatsApp or email) for design work, anywhere in Pakistan. No home delivery or courier.
+- Payment methods: cash at the shop, Easypaisa / JazzCash transfer, bank transfer. Cash on delivery: TBD (conflicts with pickup only; asked Rahid).
 
 ## Reviews and rating
 - Google Maps: 3.5★ from 4 reviews (as of the research). One is by the owner and must not be shown on the site.
