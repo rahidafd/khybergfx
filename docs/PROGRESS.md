@@ -31,7 +31,8 @@ Update this file and commit before ending every session.
 7. ~~Phase 2.~~ Done on 2026-12-21. See `DESIGN.md`.
 8. ~~Phase 3.1.~~ Done on 2026-12-21. See "Findings from 3.1".
 9. Phase 3.2 (pages, Sonnet) in a fresh session: the full Home (replace the placeholder in `src/app/[locale]/page.tsx`), services hub and service pages, Pricing, Online Apply, Design services, Easypaisa, About, Contact, Reviews. Port the WhatsApp order form from `khyber-graphics.html`. Add each page to `src/app/sitemap.ts` and give it `pageAlternates()` metadata. The nav already links to `/services`, `/prices`, `/online-apply`, `/easypaisa` and `/contact`, which 404 until then.
-10. Before production: ask Rahid before switching the live site. Merging to `main` makes Vercel build the Next.js app instead of serving `khyber-graphics.html`. Check the Vercel project's framework preset is Next.js (or auto) at that point.
+10. Before production: ask Rahid before switching the live site. The Vercel project is **not connected to GitHub** (deploys come from the CLI), and its settings say framework "Other" with output `.`, which is how the old page is served. `vercel.json` on this branch overrides both (`nextjs`, `.next`), so any deploy from this branch builds the Next.js app. Previews: `npx vercel deploy` (never `--prod` without Rahid's yes). Previews sit behind Vercel's login (Deployment Protection); check them with `npx vercel curl /en --deployment <url>`.
+    - 2026-12-21 preview of 3.1: https://khybergfx-cyp68pnud-rahidullahafd111-5255s-projects.vercel.app (Ready; production unchanged).
 11. Rahid (Phase 4.1): proofread the Urdu in `messages/ur.json`. It was written in 3.1 for the menu, footer and action bar and has not been checked by a native reader.
 
 ## Findings from 0.2 (2026-12-21)
