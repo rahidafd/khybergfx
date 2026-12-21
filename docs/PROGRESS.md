@@ -5,7 +5,7 @@ Update this file and commit before ending every session.
 ## Status
 | Sub-phase | State | Notes |
 |---|---|---|
-| 0.1 Set up the project | In progress | Branch `phase-0/setup`. Notes files written. Vercel not linked yet. |
+| 0.1 Set up the project | Done | Branch `phase-0/setup`. Notes files written, GitHub push works, Vercel linked. |
 | 0.2 Study (REA) | Not started | Needs a fresh session with the `rea` MCP loaded. |
 | 0.3 Audit | Not started | |
 | 1 Business brief with Rahid | Not started | |
@@ -19,6 +19,6 @@ Update this file and commit before ending every session.
 - **Git:** commits are authored as Rahid Ullah. The earlier history already uses the same identity.
 
 ## Next steps
-1. 🗣 Rahid: sign in for Vercel (`npx vercel login`), then run `npx vercel link` to link the existing `khybergfx` project.
+1. ~~Link Vercel.~~ Done on 2026-12-21: linked to `rahidullahafd111-5255s-projects/khybergfx` (`.vercel/` and `.env.local` are gitignored and stay local).
 2. ~~Rahid: approve the first push to GitHub.~~ Done on 2026-12-21: branch `phase-0/setup` is pushed and GitHub sign-in is saved. If the browser sign-in fails again, use `git -c credential.gitHubAuthModes=device -c credential.guiPrompt=false push`, which prints the device code in the terminal.
 3. Start 0.2 in a fresh session.
