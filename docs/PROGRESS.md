@@ -24,8 +24,8 @@ Update this file and commit before ending every session.
 3. ~~Start 0.2.~~ Done on 2026-12-21. See `design/study.md`.
 4. ~~Start 0.3 (Audit).~~ Done on 2026-12-21. See `design/audit.md`.
 5. ~~Phase 1.~~ Done on 2026-12-21. Open items for Rahid (non-blocking): prices for flyers, letterhead and posters; confirm panaflex per square foot; the Google Business Profile link. See `docs/audit-business.md`.
-7. Phase 2 (design direction, Opus) in a fresh session: deslop phases 0–2, two directions, Rahid picks one, lock it in `DESIGN.md`.
 6. Before Phase 7: ask Rahid whether to install `puppeteer-core` so Hallmark's `sloplint --render` tier can run.
+7. Phase 2 (design direction, Opus) in a fresh session: deslop phases 0–2, two directions, Rahid picks one, lock it in `DESIGN.md`.
 
 ## Findings from 0.2 (2026-12-21)
 - The current site has **no `tel:` link**, and its schema lacks `openingHours`, `geo`, `url`, `logo` and `image`. There is no `og:image`.
