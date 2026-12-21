@@ -9,7 +9,8 @@ Update this file and commit before ending every session.
 | 0.2 Study (REA) | Done | `design/study.md`: current site + printing.com.pk, customprint.pk, colourcrushco.com. |
 | 0.3 Audit | Done | `design/audit.md`: 22-item ranked punch list (2 Critical, 7 Major, 7 Moderate, 6 Minor). |
 | 1 Business brief with Rahid | Done | Branch `phase-1/brief`. `docs/business-brief.md` filled in; `docs/audit-business.md` lists Rahid's outside-the-site actions. Small open items below. |
-| 2–8 | Not started | See the plan. |
+| 2 Design direction | Done | Branch `phase-2/direction`. `DESIGN.md` locked: direction A "Rate card". |
+| 3–8 | Not started | See the plan. |
 
 ## Findings from 0.1 (2026-12-21)
 - **Stack:** one static HTML file (`khyber-graphics.html`, 352 lines, about 186 KB with the logo inlined as base64). No framework, no `package.json`, no build step. So the plan's "rebuild in Next.js" path applies, not a migration.
@@ -25,7 +26,8 @@ Update this file and commit before ending every session.
 4. ~~Start 0.3 (Audit).~~ Done on 2026-12-21. See `design/audit.md`.
 5. ~~Phase 1.~~ Done on 2026-12-21. Open items for Rahid (non-blocking): prices for flyers, letterhead and posters; confirm panaflex per square foot; the Google Business Profile link. See `docs/audit-business.md`.
 6. Before Phase 7: ask Rahid whether to install `puppeteer-core` so Hallmark's `sloplint --render` tier can run.
-7. Phase 2 (design direction, Opus) in a fresh session: deslop phases 0–2, two directions, Rahid picks one, lock it in `DESIGN.md`.
+7. ~~Phase 2.~~ Done on 2026-12-21. See `DESIGN.md`.
+8. Phase 3.1 (foundation, Sonnet) in a fresh session: Next.js App Router, Tailwind v4 tokens from `DESIGN.md`, `next-intl` with `/en` and `/ur`, shared layout, sticky mobile bar, SEO base. Ask before migrating the live site.
 
 ## Findings from 0.2 (2026-12-21)
 - The current site has **no `tel:` link**, and its schema lacks `openingHours`, `geo`, `url`, `logo` and `image`. There is no `og:image`.
@@ -48,3 +50,11 @@ Update this file and commit before ending every session.
 - **Shop opened** February 2020. Rahid's reason people choose it: fast, quality work on time, and privacy.
 - **Copy rule:** never promise same day. Write "usually ready the same day".
 - Online apply covers 8 portal types, with a Rs 500 service fee plus the official fee.
+
+## Findings from Phase 2 (2026-12-21)
+- **Adjectives** (Rahid): quick, honest, neighbourly. Essence: exact, plain, printed.
+- **Direction A "Rate card"** chosen over B "Shop signboard": ruled price lists instead of cards, prices right-aligned in tabular figures, square-cornered paper surfaces.
+- **Signature:** one red rubber stamp per page, "Proof on WhatsApp before we print", which lands once (240 ms) when the rate card enters view.
+- **Type:** Archivo 800 at width 112 for headings, Public Sans for text, Noto Nastaliq Urdu and Noto Naskh Arabic for Urdu. Body 16 px; nothing under 14 px.
+- **Colour:** Khyber red `oklch(0.561 0.218 27)` as the only accent on paper `oklch(0.975 0.008 75)` and red-tinted ink. Every pair passes AA in light and dark mode.
+- **Phones:** sticky WhatsApp / Call / Directions bar replaces the floating bubble.
