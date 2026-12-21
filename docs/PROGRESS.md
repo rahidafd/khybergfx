@@ -20,5 +20,5 @@ Update this file and commit before ending every session.
 
 ## Next steps
 1. 🗣 Rahid: sign in for Vercel (`npx vercel login`), then run `npx vercel link` to link the existing `khybergfx` project.
-2. 🗣 Rahid: approve the first push to GitHub. Git Credential Manager will open a GitHub sign-in window.
+2. ~~Rahid: approve the first push to GitHub.~~ Done on 2026-12-21: branch `phase-0/setup` is pushed and GitHub sign-in is saved. If the browser sign-in fails again, use `git -c credential.gitHubAuthModes=device -c credential.guiPrompt=false push`, which prints the device code in the terminal.
 3. Start 0.2 in a fresh session.
