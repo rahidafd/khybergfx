@@ -8,7 +8,7 @@ Update this file and commit before ending every session.
 | 0.1 Set up the project | Done | Branch `phase-0/setup`. Notes files written, GitHub push works, Vercel linked. |
 | 0.2 Study (REA) | Done | `design/study.md`: current site + printing.com.pk, customprint.pk, colourcrushco.com. |
 | 0.3 Audit | Done | `design/audit.md`: 22-item ranked punch list (2 Critical, 7 Major, 7 Moderate, 6 Minor). |
-| 1 Business brief with Rahid | In progress | Branch `phase-1/brief`. Address, owner, delivery and payment decided. Waiting for prices, turnaround, online-apply portals, design packages, story and claims. `docs/audit-business.md` drafted. |
+| 1 Business brief with Rahid | Done | Branch `phase-1/brief`. `docs/business-brief.md` filled in; `docs/audit-business.md` lists Rahid's outside-the-site actions. Small open items below. |
 | 2–8 | Not started | See the plan. |
 
 ## Findings from 0.1 (2026-12-21)
@@ -23,7 +23,8 @@ Update this file and commit before ending every session.
 2. ~~Rahid: approve the first push to GitHub.~~ Done on 2026-12-21: branch `phase-0/setup` is pushed and GitHub sign-in is saved. If the browser sign-in fails again, use `git -c credential.gitHubAuthModes=device -c credential.guiPrompt=false push`, which prints the device code in the terminal.
 3. ~~Start 0.2.~~ Done on 2026-12-21. See `design/study.md`.
 4. ~~Start 0.3 (Audit).~~ Done on 2026-12-21. See `design/audit.md`.
-5. Phase 1: Rahid is filling in batch 2 (sections A to F: cash on delivery vs pickup only, prices and turnaround, online-apply portals and documents, design packages, year opened and story, claims to avoid). Put the answers in `docs/business-brief.md`, then mark Phase 1 done. Audit item 15 (address) is settled.
+5. ~~Phase 1.~~ Done on 2026-12-21. Open items for Rahid (non-blocking): prices for flyers, letterhead and posters; confirm panaflex per square foot; the Google Business Profile link. See `docs/audit-business.md`.
+7. Phase 2 (design direction, Opus) in a fresh session: deslop phases 0–2, two directions, Rahid picks one, lock it in `DESIGN.md`.
 6. Before Phase 7: ask Rahid whether to install `puppeteer-core` so Hallmark's `sloplint --render` tier can run.
 
 ## Findings from 0.2 (2026-12-21)
@@ -40,3 +41,10 @@ Update this file and commit before ending every session.
 - **Verdict:** only a full redesign settles it, which matches the Phase 3 rebuild.
 - The address on the site ("Shop# 5 … 25001, Pakistan") differs from the brief. Settle it in Phase 1.
 - The linter record is in `.hallmark/` (gitignored). The rebuild can check it kept every link and field with `sloplint --kept`.
+
+## Findings from Phase 1 (2026-12-21)
+- **Decisions:** address with postcode 25001; no owner name or photo on the site (blog author is Khyber Graphics); pickup at the shop plus digital files, no delivery; cash on collection, Easypaisa / JazzCash and bank transfer.
+- **Prices:** collected for 9 services and 2 design packages. Flyers, letterhead and posters have none yet.
+- **Shop opened** February 2020. Rahid's reason people choose it: fast, quality work on time, and privacy.
+- **Copy rule:** never promise same day. Write "usually ready the same day".
+- Online apply covers 8 portal types, with a Rs 500 service fee plus the official fee.

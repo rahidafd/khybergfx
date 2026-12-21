@@ -8,7 +8,9 @@ Phase 1, started 2026-12-21. These are the jobs the website can't do by itself. 
 | Address format | Shop #5, Mohallah Landi Kandi Bazar, Sufaid Dheri, Peshawar 25001, Pakistan | 2026-12-21 |
 | Owner name and photo on the site | Neither. Blog posts are credited to Khyber Graphics. | 2026-12-21 |
 | Delivery | Pickup at the shop for print; digital files for design work. No courier. | 2026-12-21 |
-| Payment | Cash at the shop, Easypaisa / JazzCash, bank transfer. Cash on delivery: open question. | 2026-12-21 |
+| Payment | Cash at the shop (paid on collection), Easypaisa / JazzCash, bank transfer. No cash on delivery. | 2026-12-21 |
+| Prices and turnaround | In `docs/business-brief.md`. Flyers, letterhead and posters have no price yet. | 2026-12-21 |
+| Same-day wording | Never promise same day; write "usually". | 2026-12-21 |
 
 ## Actions
 | # | Action | Owner | State | Why |
@@ -22,6 +24,8 @@ Phase 1, started 2026-12-21. These are the jobs the website can't do by itself. 
 | 7 | Apply for an Easypaisa retailer account. | Rahid | Recommended | Until then the site can only say "help with transfers and bills", with no logo and the "independent shop, not a bank" disclaimer. A retailer account removes that risk. |
 | 8 | Take shop and work photos (shot list below). | Rahid | When possible | Stock photos are placeholders only, never "our work". Real photos replace them. |
 | 9 | Proofread the Urdu copy before launch. | Rahid | Phase 4 | |
+| 10 | Send starting prices for flyers and brochures, letterhead and posters. | Rahid | To do | Until then those cards say "Ask for a price on WhatsApp". |
+| 11 | Confirm panaflex is Rs 60 per **square** foot. | Rahid | To do | The answer said "per feet". |
 
 ## Photo shot list
 Phone photos are fine. Shoot in daylight, landscape, nothing blurry, and no customer's personal details visible (CNICs, phone numbers, faces without permission).
