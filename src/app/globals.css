@@ -1,0 +1,279 @@
+/* Hallmark · shape: rate card · genre: editorial · theme: brand (DESIGN.md, direction A) · hero: headline beside the rate card · nav: inline links, end-side sheet on phones, bottom action bar · footer: visit, talk, follow, then a page row · imagery: photographs in marked slots, none yet · signature: the red proof stamp on the rate card
+ * axes: paper/archivo-112/khyber-red · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: foundation only (Phase 3.1); pages are critiqued in 3.2 · weakest: placeholder home, replaced in 3.2 */
+/* Hallmark · dismissed 41 · accent-ink is red text on paper and never sits on an accent fill, so the pair never meets */
+@import "tailwindcss";
+
+/*
+  Tokens from DESIGN.md (the source of truth). Names are kept:
+  --color-*, --font-*, --text-*. Tailwind's default palette and fonts
+  are switched off so only these tokens exist as utilities.
+*/
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+
+  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-body: var(--font-public-sans), "Segoe UI", sans-serif;
+  --font-ur-display: var(--font-nastaliq), var(--font-naskh), serif;
+  --font-ur-body: var(--font-naskh), "Noto Sans Arabic", serif;
+  /* Latin text inside Urdu pages (address, phone, the "English" switch). */
+  --font-latin: var(--font-public-sans), "Segoe UI", sans-serif;
+
+  --text-display: clamp(1.9375rem, 3.4vw + 1.125rem, 3.8125rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.01em;
+  --text-h2: clamp(1.5625rem, 1.6vw + 1.1875rem, 2.4375rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.25;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --spacing: 4px;
+  --container-page: 1200px;
+  --radius-control: 4px;
+  --radius-image: 8px;
+
+  --breakpoint-xs: 400px;
+  --breakpoint-sm: 768px;
+  --breakpoint-md: 1024px;
+  --breakpoint-lg: 1280px;
+  --breakpoint-xl: initial;
+  --breakpoint-2xl: initial;
+
+  --color-bg: oklch(0.975 0.008 75);
+  --color-surface: oklch(0.995 0.004 75);
+  --color-raised: oklch(0.995 0.004 75);
+  --color-fg: oklch(0.235 0.025 25);
+  --color-muted: oklch(0.47 0.025 30);
+  --color-border: oklch(0.88 0.012 60);
+  --color-accent: oklch(0.561 0.218 27);
+  --color-accent-hover: oklch(0.5 0.2 27);
+  --color-accent-fg: oklch(0.995 0.004 75);
+  --color-accent-ink: oklch(0.47 0.19 27);
+  --color-success: oklch(0.5 0.12 155);
+  --color-warning: oklch(0.55 0.12 70);
+  --color-error: oklch(0.47 0.19 27);
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  --display-wdth: 112;
+  --gutter: 16px;
+  --bar-height: 56px;
+  --rule: 1px;
+  --rule-head: 2px;
+  --dur-fast: 120ms;
+  --dur-normal: 200ms;
+  --dur-slow: 280ms;
+  --focus-ring: 2px solid var(--color-accent);
+  color-scheme: light dark;
+}
+@media (min-width: 400px) {
+  :root { --gutter: 20px; }
+}
+@media (min-width: 1024px) {
+  :root { --gutter: 24px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: oklch(0.18 0.012 30);
+    --color-surface: oklch(0.22 0.014 30);
+    --color-raised: oklch(0.26 0.016 30);
+    --color-fg: oklch(0.95 0.01 75);
+    --color-muted: oklch(0.74 0.02 60);
+    --color-border: oklch(0.32 0.015 30);
+    --color-accent: oklch(0.68 0.17 27);
+    --color-accent-hover: oklch(0.74 0.15 27);
+    --color-accent-fg: oklch(0.18 0.012 30);
+    --color-accent-ink: oklch(0.74 0.14 27);
+    --color-success: oklch(0.76 0.13 155);
+    --color-warning: oklch(0.8 0.13 80);
+    --color-error: oklch(0.74 0.14 27);
+  }
+}
+
+/* Urdu: swap the role fonts and loosen the leading (DESIGN.md, Typography). */
+:root:lang(ur) {
+  --font-display: var(--font-ur-display);
+  --font-body: var(--font-ur-body);
+  --text-display: clamp(1.65rem, 2.9vw + 0.95rem, 3.25rem);
+  --text-display--line-height: 1.9;
+  --text-display--letter-spacing: 0;
+  --text-h2: clamp(1.33rem, 1.36vw + 1rem, 2.07rem);
+  --text-h2--line-height: 1.9;
+  --text-h2--letter-spacing: 0;
+  --text-h3: 1.0625rem;
+  --text-h3--line-height: 1.9;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.9;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.9;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.9;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 96px;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: calc(var(--display-wdth) * 1%);
+    text-wrap: balance;
+  }
+  :root:lang(ur) :is(h1, h2, h3) {
+    font-weight: 600;
+    font-stretch: normal;
+  }
+  /* A phrase in the other script keeps its own face. */
+  :root:lang(ur) [lang|="en"] {
+    font-family: var(--font-latin);
+  }
+  :root:lang(en) [lang|="ur"] {
+    font-family: var(--font-ur-body);
+    line-height: var(--leading-ur, 1.9);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+  html {
+    scrollbar-color: var(--color-muted) var(--color-bg);
+    accent-color: var(--color-accent);
+  }
+  /* Figures stay left-to-right and tabular inside Urdu text. */
+  .figure,
+  [data-figure] {
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: calc(var(--container-page) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Buttons: one primary style site-wide (WhatsApp), DESIGN.md Components. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    min-width: 44px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+  }
+  .btn-secondary {
+    border-color: var(--color-fg);
+    color: var(--color-fg);
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    background: var(--color-surface);
+  }
+  .link {
+    color: var(--color-accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-inline-start: 16px;
+    top: 12px;
+    z-index: 100;
+    padding: 12px 16px;
+    background: var(--color-surface);
+    color: var(--color-fg);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-control);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

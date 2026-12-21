@@ -14,7 +14,12 @@ The full plan is in `docs/PLAN.md` (a copy of `~/.claude/plans/bonjour-yeah-hey-
 - Don't add `Co-Authored-By: Claude` or other Claude attribution lines to commits or PRs.
 - Work on a branch per phase (for example `phase-0/setup`), not straight on `main`.
 
-## Current stack (before the rebuild)
+## Rebuild in progress (Phase 3 on)
+- The Next.js app lives in `src/` (App Router under `src/app/[locale]/`, translations in `messages/`, facts in `src/lib/business.ts`). Run `npm run dev` and open `http://localhost:3000`.
+- It is Next.js 16.5, newer than most docs: read `AGENTS.md` and `node_modules/next/dist/docs/` before writing Next.js code.
+- Until launch, `main` still serves the old page below. Ask Rahid before merging the rebuild into `main`.
+
+## Current live stack (before the rebuild)
 - One static file, `khyber-graphics.html`, with inline CSS and JS, Google Fonts (Great Vibes, Montserrat, Poppins) and the logo embedded as base64.
 - `assets/services/services-a.png` and `services-b.png` are AI-generated image sheets (3×4 grid). They are illustrations, not photos of real work.
 - Vercel serves it as `index.html`. There is no build step.

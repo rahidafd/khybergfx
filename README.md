@@ -15,7 +15,11 @@ Hover over a service card or focus its controls to see a short image shuffle. Th
 
 The service images are illustrative examples, not photographs of completed customer orders.
 
-## Local preview
+## New site (in progress)
+
+The rebuild is a Next.js app in `src/`, with English at `/en` and Urdu at `/ur`. Run `npm install`, then `npm run dev`, and open `http://localhost:3000`. `npm run build` and `npm run lint` must pass before each commit.
+
+## Local preview of the current page
 
 From this repository, run `python -m http.server 8000`, then open `http://localhost:8000/khyber-graphics.html`.
 

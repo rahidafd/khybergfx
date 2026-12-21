@@ -1,0 +1,53 @@
+{
+  "Meta": {
+    "title": "Khyber Graphics | Printing and Design in Peshawar",
+    "description": "Printing, online forms and graphic design in Sufaid Dheri, Peshawar. Business cards, panaflex, mugs, CVs and Urdu composing, with prices up front. Order on WhatsApp."
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "skip": "Skip to content",
+    "home": "Khyber Graphics home",
+    "services": "Services",
+    "prices": "Prices",
+    "onlineApply": "Online apply",
+    "easypaisa": "Easypaisa",
+    "contact": "Contact",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "menu": "Menu",
+    "footerLabel": "Site pages"
+  },
+  "Locale": {
+    "switchTo": "اردو",
+    "switchLabel": "Read this page in Urdu"
+  },
+  "Actions": {
+    "barLabel": "Contact the shop",
+    "whatsapp": "WhatsApp",
+    "whatsappLabel": "Message Khyber Graphics on WhatsApp",
+    "call": "Call",
+    "callLabel": "Call 0332 9307788",
+    "directions": "Directions",
+    "directionsLabel": "Directions to the shop in Google Maps",
+    "greeting": "Hello Khyber Graphics, I would like to ask about an order."
+  },
+  "Footer": {
+    "visit": "Visit the shop",
+    "hours": "Open every day, 9 AM to 9:30 PM",
+    "talk": "Order or ask a price",
+    "whatsappLine": "WhatsApp or call",
+    "openMap": "Open in Google Maps",
+    "follow": "Follow the shop",
+    "since": "Printing, forms and design in Sufaid Dheri since February 2020."
+  },
+  "Home": {
+    "title": "Printing and forms in Sufaid Dheri",
+    "lead": "Ask the price on WhatsApp. We send a proof before we print.",
+    "draft": "This is the new site under construction. The full home page arrives in the next step."
+  },
+  "NotFound": {
+    "title": "This page is not here",
+    "body": "The link may be old, or the page has not been built yet.",
+    "home": "Go to the home page"
+  }
+}

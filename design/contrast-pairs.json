@@ -1,0 +1,134 @@
+[
+  {
+    "el": "light: body text on paper",
+    "fg": "#291918",
+    "bg": "#faf6f1",
+    "size": "body"
+  },
+  {
+    "el": "light: body text on surface (footer)",
+    "fg": "#291918",
+    "bg": "#fffdfa",
+    "size": "body"
+  },
+  {
+    "el": "light: muted text on paper",
+    "fg": "#685653",
+    "bg": "#faf6f1",
+    "size": "body"
+  },
+  {
+    "el": "light: muted text on surface (footer)",
+    "fg": "#685653",
+    "bg": "#fffdfa",
+    "size": "body"
+  },
+  {
+    "el": "light: button label on accent",
+    "fg": "#fffdfa",
+    "bg": "#d71920",
+    "size": "body"
+  },
+  {
+    "el": "light: button label on accent hover",
+    "fg": "#fffdfa",
+    "bg": "#bb0916",
+    "size": "body"
+  },
+  {
+    "el": "light: link (accent-ink) on paper",
+    "fg": "#ac0311",
+    "bg": "#faf6f1",
+    "size": "body"
+  },
+  {
+    "el": "light: link (accent-ink) on surface",
+    "fg": "#ac0311",
+    "bg": "#fffdfa",
+    "size": "body"
+  },
+  {
+    "el": "light: action bar text on raised",
+    "fg": "#291918",
+    "bg": "#fffdfa",
+    "size": "normal"
+  },
+  {
+    "el": "light: action bar directions (accent-ink) on raised",
+    "fg": "#ac0311",
+    "bg": "#fffdfa",
+    "size": "normal"
+  },
+  {
+    "el": "light: icon (accent) on surface",
+    "fg": "#d71920",
+    "bg": "#fffdfa",
+    "size": "large"
+  },
+  {
+    "el": "dark: body text on paper",
+    "fg": "#f2eee7",
+    "bg": "#17100e",
+    "size": "body"
+  },
+  {
+    "el": "dark: body text on surface (footer)",
+    "fg": "#f2eee7",
+    "bg": "#211817",
+    "size": "body"
+  },
+  {
+    "el": "dark: muted text on paper",
+    "fg": "#b5a89f",
+    "bg": "#17100e",
+    "size": "body"
+  },
+  {
+    "el": "dark: muted text on surface (footer)",
+    "fg": "#b5a89f",
+    "bg": "#211817",
+    "size": "body"
+  },
+  {
+    "el": "dark: button label on accent",
+    "fg": "#17100e",
+    "bg": "#ef675c",
+    "size": "body"
+  },
+  {
+    "el": "dark: button label on accent hover",
+    "fg": "#17100e",
+    "bg": "#fb8276",
+    "size": "body"
+  },
+  {
+    "el": "dark: link (accent-ink) on paper",
+    "fg": "#f6857a",
+    "bg": "#17100e",
+    "size": "body"
+  },
+  {
+    "el": "dark: link (accent-ink) on surface",
+    "fg": "#f6857a",
+    "bg": "#211817",
+    "size": "body"
+  },
+  {
+    "el": "dark: action bar text on raised",
+    "fg": "#f2eee7",
+    "bg": "#2b211f",
+    "size": "normal"
+  },
+  {
+    "el": "dark: action bar directions (accent-ink) on raised",
+    "fg": "#f6857a",
+    "bg": "#2b211f",
+    "size": "normal"
+  },
+  {
+    "el": "dark: icon (accent) on surface",
+    "fg": "#ef675c",
+    "bg": "#211817",
+    "size": "large"
+  }
+]
