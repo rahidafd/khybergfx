@@ -15,7 +15,8 @@ Update this file and commit before ending every session.
 | 4.2 Images | Done | Branch `phase-4/images` (from `phase-3/pages`). 12 Pexels stock photos in marked slots, plus a credits page. |
 | 4.1 Copy | Waiting on Rahid | Urdu proofreading. English copy is already from the brief. |
 | 5.1 Blog and admin | Built, waiting on Rahid | Branch `phase-5/blog` (from `phase-4/images`). Sanity schemas, embedded Studio at `/admin`, blog pages, RSS, sitemap, webhook. Needs a Sanity project: see `docs/sanity-setup.md`. |
-| 4 (rest), 5.2+, 6–8 | Not started | See the plan. |
+| 6.1 SEO strategy | Done, needs Rahid's answers | Branch `phase-6/seo` (from `phase-5/blog`). Five topic clusters in `docs/seo/topic-clusters.md`; raw research in `docs/seo/research-2026-12-22.md`. |
+| 4 (rest), 5.2+, 6.2, 7, 8 | Not started | See the plan. |
 
 ## Findings from 0.1 (2026-12-21)
 - **Stack:** one static HTML file (`khyber-graphics.html`, 352 lines, about 186 KB with the logo inlined as base64). No framework, no `package.json`, no build step. So the plan's "rebuild in Next.js" path applies, not a migration.
@@ -121,3 +122,12 @@ Update this file and commit before ending every session.
 - **Cache Components note:** `generateStaticParams` must return at least one param, so with no content the topic, author and article routes prerender a `_none` placeholder that 404s.
 - **Checked:** build, lint, sloplint (0 FAIL), anti-slop-gate, contrast-gate pass. With temporary fixtures (removed, never committed) I viewed the blog index, an English article and an Urdu article at 375 px (no overflow, RTL fine) and confirmed 200s for index, article, topic, RSS, sitemap and `/admin`. Not tested: the real Studio, real Sanity queries, the webhook, image blocks. These need the project.
 - **Not done (later phases):** a "From the blog" strip on Home (strings exist in `messages`, `Blog.homeTitle`), blog posts themselves (Phase 5.2), Roman Urdu hreflang tag.
+
+## Findings from 6.1 (2026-12-22)
+- **Deliverables:** `docs/seo/topic-clusters.md` (five clusters with hub pages, question lists tagged by source, language, links and rules) and `docs/seo/research-2026-12-22.md` (cleaned raw suggestions and SERP notes). No site code changed.
+- **Research done:** Google and YouTube autocomplete for Pakistan (161 queries, 881 suggestions, English and Roman Urdu), 15 Urdu-script queries, 5 web searches. **Not captured:** search volumes, difficulty and "People also ask" (the search tool does not return PAA). Questions are tagged `autocomplete`, `youtube` or `inferred`. Search Console after launch is the real measure.
+- **Main findings:** no Peshawar shop has a website that ranks for printing or mug queries; online apply is the biggest opportunity (official portals and national guides rank, nobody writes "what to bring"); people type Roman Urdu ("kaise", "ka tarika"), while Urdu-script autocomplete is almost empty; Easypaisa is high demand but risky (so no PIN reset, no account help, no quoted charges).
+- **Priority order:** A Online apply, B Printing, C Mugs, D Easypaisa (careful), E Design. Posts are 400 to 800 words, evergreen, no dates or fees.
+- **claude-seo plugin:** cloned to a scratch folder, read (install scripts, hooks, cluster and plan skills, privacy file, hosts). No telemetry, no hidden hosts, hooks are protective. **Not installed**: it adds a Python hook on every file read and write and about 20 packages, needs Python 3.11 to 3.14 (this machine has 3.12.0rc3), and its live-data features have nothing to read until Search Console has data. I used its method by hand. Plan: install only the markdown skills in Phase 8, no hooks, after asking Rahid.
+- **Rahid's to do (blocks the matching posts):** confirm panaflex per square foot; the unit for document printing Rs 10, 15 and 30; what really happens to customers' CNICs and documents (for the "is it safe" post); whether the shop charges anything on top of Easypaisa's official charge and the exact charges page URL; the language mix (English plus Roman Urdu for how-tos, Urdu script for a short list); the Google Business Profile link.
+- **Next (6.2):** the `blog-pipeline` skill, the first 10 post briefs and 3 drafts saved as drafts in Sanity (needs the Sanity project), and Search Console setup (Rahid verifies the domain).
