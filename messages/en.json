@@ -19,7 +19,8 @@
     "about": "About",
     "design": "Design",
     "reviews": "Reviews",
-    "credits": "Photo credits"
+    "credits": "Photo credits",
+    "blog": "Blog"
   },
   "Locale": {
     "switchTo": "اردو",
@@ -464,5 +465,35 @@
     "license": "Pexels License",
     "licenseText": "All photos are used under the Pexels License, which allows free use. We cropped them to a standard shape and converted them to WebP.",
     "replace": "When we have real photos of the shop and our work, they will replace these."
+  },
+  "Blog": {
+    "metaTitle": "Blog: printing, forms and design in Peshawar",
+    "metaDescription": "Plain answers about printing, online forms, Easypaisa and design, from Khyber Graphics in Sufaid Dheri, Peshawar.",
+    "title": "Blog",
+    "lead": "Plain answers about printing, online forms, Easypaisa and design.",
+    "empty": "No articles yet. We are writing the first ones. Until then, ask us anything on WhatsApp.",
+    "askUs": "Ask on WhatsApp",
+    "categories": "Topics",
+    "allPosts": "All articles",
+    "rss": "RSS feed",
+    "published": "Published",
+    "updated": "Last updated",
+    "by": "By {name}",
+    "readMore": "Read the article",
+    "related": "Keep reading",
+    "relatedService": "Need this done? See {service}.",
+    "faq": "Common questions",
+    "back": "Back to the blog",
+    "homeTitle": "From the blog",
+    "homeAll": "All articles",
+    "breadcrumbHome": "Home",
+    "breadcrumbBlog": "Blog",
+    "breadcrumbLabel": "You are here",
+    "categoryMetaTitle": "{name}: articles",
+    "categoryMetaDescription": "Articles about {name} from Khyber Graphics, Peshawar.",
+    "categoryEmpty": "No articles in this topic yet.",
+    "authorMetaTitle": "Articles by {name}",
+    "authorMetaDescription": "Articles written by {name}, a printing and design shop in Peshawar.",
+    "articlesBy": "Articles by {name}"
   }
 }

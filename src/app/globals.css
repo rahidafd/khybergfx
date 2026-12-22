@@ -384,3 +384,14 @@
     transform: rotate(-4deg) scale(1);
   }
 }
+
+/* Blog article text: 65ch measure, plain spacing (DESIGN.md Typography). */
+@layer components {
+  .article > p {
+    margin-top: 16px;
+  }
+  .article > p:first-child,
+  .article > :first-child {
+    margin-top: 0;
+  }
+}

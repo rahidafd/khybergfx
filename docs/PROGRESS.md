@@ -14,7 +14,8 @@ Update this file and commit before ending every session.
 | 3.2 Pages | Done | Branch `phase-3/pages` (from `phase-3/foundation`). Home, services hub and 10 service pages, Prices, Online apply, Design, Easypaisa, About, Contact, Reviews, all in English and Urdu. |
 | 4.2 Images | Done | Branch `phase-4/images` (from `phase-3/pages`). 12 Pexels stock photos in marked slots, plus a credits page. |
 | 4.1 Copy | Waiting on Rahid | Urdu proofreading. English copy is already from the brief. |
-| 4 (rest), 5–8 | Not started | See the plan. |
+| 5.1 Blog and admin | Built, waiting on Rahid | Branch `phase-5/blog` (from `phase-4/images`). Sanity schemas, embedded Studio at `/admin`, blog pages, RSS, sitemap, webhook. Needs a Sanity project: see `docs/sanity-setup.md`. |
+| 4 (rest), 5.2+, 6–8 | Not started | See the plan. |
 
 ## Findings from 0.1 (2026-12-21)
 - **Stack:** one static HTML file (`khyber-graphics.html`, 352 lines, about 186 KB with the logo inlined as base64). No framework, no `package.json`, no build step. So the plan's "rebuild in Next.js" path applies, not a migration.
@@ -108,3 +109,15 @@ Update this file and commit before ending every session.
 - **Not done:** the plan's "one React Bits signature effect on Home" is skipped on purpose. `DESIGN.md` makes the stamp the one signature moment, and a second effect would break its "one orchestrated moment per page" rule. Say if you want one anyway.
 - **Gates:** build, lint, sloplint (0 FAIL) and anti-slop-gate pass. Browser pane: Mug printing at 1280 px, Online apply in Urdu at 375 px, Credits at 375 px.
 - **Rahid:** Say if any photo feels wrong for a service (the ID card photo shows event lanyards with blurred sample text; the flyers photo shows "Conference program" brochures). Real photos of the shop and work replace these when you have them.
+
+## Findings from 5.1 (2026-12-22)
+- **Built with placeholders, as agreed.** Nothing calls Sanity until `NEXT_PUBLIC_SANITY_PROJECT_ID` is set. Until then `/en/blog` and `/ur/blog` show a "no articles yet" message with a WhatsApp button, `/admin` shows setup steps, and the sitemap and RSS feed list no posts. A Sanity outage does the same instead of breaking the site.
+- **Rahid's to do:** follow `docs/sanity-setup.md` (create the free project, set three env vars, add CORS origins, add the publish webhook). Then I test it end to end with a real post.
+- **Stack:** Sanity 7.1 and next-sanity 13.5 (peer-compatible with Next 16 and React 19). Studio is client-only at `/admin` with its own root layout (`src/app/admin/`); the proxy skips `/admin`; `robots.txt` already disallows it. Portable: no Vercel-only APIs. `.env.example` lists the variables (`.gitignore` now keeps it).
+- **Content model** (`src/sanity/schemaTypes/index.ts`): post (title, slug, language, publish date, updated date, excerpt, author, topics, related service, rich body with images and links, FAQ items, search and sharing fields), author, category (English and Urdu titles).
+- **Languages:** each post has one language. English and Roman Urdu posts live under `/en/blog`, Urdu-script posts under `/ur/blog`. A post exists in one language only, so it has no hreflang pair; the language switch on an article goes to the other blog index (`LocaleSwitch.tsx`). A wrong-language or unknown slug renders the 404 page with `noindex`, but the HTTP status is 200 (how streamed pages behave with Cache Components).
+- **Scheduling:** a post shows once `publishedAt` has passed. Reads are cached under one tag for an hour; the webhook (`/api/revalidate`, signature checked) clears it on publish.
+- **SEO:** Article, BreadcrumbList and FAQPage JSON-LD on posts; canonical; Open Graph article tags; RSS at `/blog/feed.xml`; posts, topics and the blog index in `sitemap.xml`; blog link in the footer.
+- **Cache Components note:** `generateStaticParams` must return at least one param, so with no content the topic, author and article routes prerender a `_none` placeholder that 404s.
+- **Checked:** build, lint, sloplint (0 FAIL), anti-slop-gate, contrast-gate pass. With temporary fixtures (removed, never committed) I viewed the blog index, an English article and an Urdu article at 375 px (no overflow, RTL fine) and confirmed 200s for index, article, topic, RSS, sitemap and `/admin`. Not tested: the real Studio, real Sanity queries, the webhook, image blocks. These need the project.
+- **Not done (later phases):** a "From the blog" strip on Home (strings exist in `messages`, `Blog.homeTitle`), blog posts themselves (Phase 5.2), Roman Urdu hreflang tag.

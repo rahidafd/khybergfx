@@ -3,7 +3,9 @@
 import { Link, usePathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 
-// Links to the same page in the other language.
+// Links to the same page in the other language. An article exists in one
+// language only, so on /blog/<article> the switch goes to the other blog index.
+const isArticle = (path: string) => /^\/blog\/(?!category\/|author\/|feed\.xml)[^/]+$/.test(path);
 export function LocaleSwitch({
   target,
   label,
@@ -13,7 +15,8 @@ export function LocaleSwitch({
   label: string;
   ariaLabel: string;
 }) {
-  const pathname = usePathname();
+  const current = usePathname();
+  const pathname = isArticle(current) ? "/blog" : current;
   const isUrdu = target === "ur";
   return (
     <Link

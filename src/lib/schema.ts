@@ -96,3 +96,57 @@ export function serviceJsonLd(args: {
     }),
   };
 }
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+/** Article for a blog post. The author is the shop itself (no personal name on the site). */
+export function articleJsonLd(args: {
+  locale: string;
+  slug: string;
+  headline: string;
+  description: string;
+  published: string;
+  modified: string;
+  image: string | null;
+  authorName: string;
+  inLanguage: string;
+}) {
+  const url = `${SITE_URL}/${args.locale}/blog/${args.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: args.headline,
+    description: args.description,
+    inLanguage: args.inLanguage,
+    datePublished: args.published,
+    dateModified: args.modified,
+    mainEntityOfPage: url,
+    url,
+    image: args.image ?? `${SITE_URL}/brand/share.png`,
+    author: { "@type": "Organization", name: args.authorName, "@id": `${SITE_URL}/#business` },
+    publisher: { "@id": `${SITE_URL}/#business` },
+  };
+}
+
+export function faqJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}

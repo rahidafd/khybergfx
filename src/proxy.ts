@@ -5,5 +5,5 @@ export default createMiddleware(routing);
 
 export const config = {
   // Skip Next internals, metadata routes and any file with an extension.
-  matcher: "/((?!api|_next|_vercel|sitemap.xml|robots.txt|.*\\..*).*)",
+  matcher: "/((?!api|admin|_next|_vercel|sitemap.xml|robots.txt|.*\\..*).*)",
 };

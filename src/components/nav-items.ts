@@ -11,6 +11,7 @@ export type NavItem = { href: string; label: string };
 
 // Extra pages listed in the footer only.
 export const footerExtraItems = [
+  { key: "blog", href: "/blog" },
   { key: "design", href: "/design" },
   { key: "about", href: "/about" },
   { key: "reviews", href: "/reviews" },

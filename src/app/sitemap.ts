@@ -3,8 +3,10 @@ import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/business";
 
 import { servicePageSlugs } from "@/lib/services";
+import { postLocale } from "@/lib/blog";
+import { getAllCategorySlugs, getAllPosts } from "@/sanity/data";
 
-// Every page of the site. Blog posts join in Phase 5.
+// Every page of the site. Blog posts, topics and the blog index join when Sanity is connected.
 const pages = [
   "",
   "/services",
@@ -17,10 +19,13 @@ const pages = [
   "/contact",
   "/reviews",
   "/credits",
+  "/blog",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.flatMap((path) =>
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [posts, categories] = await Promise.all([getAllPosts(), getAllCategorySlugs()]);
+
+  const site = pages.flatMap((path) =>
     routing.locales.map((locale) => ({
       url: `${SITE_URL}/${locale}${path}`,
       alternates: {
@@ -32,4 +37,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
   );
+
+  // A post exists in one language only, so it has no alternates.
+  const articles = posts.map((post) => ({
+    url: `${SITE_URL}/${postLocale(post)}/blog/${post.slug}`,
+    lastModified: post.updatedAt,
+  }));
+  const topics = categories.flatMap((slug) =>
+    routing.locales.map((locale) => ({ url: `${SITE_URL}/${locale}/blog/category/${slug}` })),
+  );
+
+  return [...site, ...articles, ...topics];
 }

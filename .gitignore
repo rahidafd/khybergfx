@@ -43,3 +43,5 @@ next-env.d.ts
 # design linter records
 .hallmark/*
 !.hallmark/.gitignore
+
+!.env.example
