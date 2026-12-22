@@ -16,6 +16,7 @@ Update this file and commit before ending every session.
 | 4.1 Copy | Waiting on Rahid | Urdu proofreading. English copy is already from the brief. |
 | 5.1 Blog and admin | Built, waiting on Rahid | Branch `phase-5/blog` (from `phase-4/images`). Sanity schemas, embedded Studio at `/admin`, blog pages, RSS, sitemap, webhook. Needs a Sanity project: see `docs/sanity-setup.md`. |
 | 6.1 SEO strategy | Done, needs Rahid's answers | Branch `phase-6/seo` (from `phase-5/blog`). Five topic clusters in `docs/seo/topic-clusters.md`; raw research in `docs/seo/research-2026-12-22.md`. |
+| Launch | LIVE (2026-12-22) | `main` fast-forwarded to 5fe66b3 and deployed to production by CLI (`vercel deploy --prod`), aliased to https://khybergfx.vercel.app. Rahid approved. Rollback: the old page is deployment `khybergfx-4f2fj3t9u` (promote it in Vercel). |
 | 7 Quality gate | Done except 3 items | Branch `phase-7/quality` (from `phase-6/seo`). Gates, Lighthouse, link, schema and Urdu 375 px checks run; fixes committed. Open: `/admin` publish flow (needs Sanity), Rich Results Test and canonical re-check (need a public URL), Rahid's approval, production deploy. |
 | 4 (rest), 5.2+, 6.2, 8 | Not started | See the plan. |
 
@@ -175,3 +176,10 @@ Earlier run of 8 pages: perf 85 to 99. The one 85 (Urdu home) was noise plus a h
 1. Sanity project, so the publish flow can be tested.
 2. Urdu proofreading (4.1) and the open facts (panaflex unit, document printing unit, Easypaisa charges page URL, Google review link and Business Profile, About tone).
 3. Approve the preview, then I deploy to production (not done, and not done without Rahid's yes). The custom domain comes later: change `SITE_URL` in `src/lib/business.ts` and the Sanity CORS and webhook addresses together.
+
+## Launch (2026-12-22)
+- **Live at https://khybergfx.vercel.app/** (redirects to `/en`; Urdu at `/ur`). Public checks: `/en`, `/ur`, prices, service, blog, sitemap, robots, feed and an image return 200; a bad address returns 404; security headers are present; canonical is the live address.
+- **Lighthouse on the live site (mobile):** `/en` perf 93, a11y 100, best practices 100, **SEO 100** (the canonical issue was a localhost artifact, as expected). `/ur` perf **83** (LCP 2.6 s, TBT 160 ms), a11y 100, bp 100, SEO 100.
+- **Follow-up, Urdu speed:** the Urdu pages are under the 90 target on a cold load from the live host. Likely cause: the large Nastaliq font and its layout. Options: subset or swap the display face for Naskh on mobile, preload the one weight used above the fold, or test `font-display: optional`. Re-measure with PageSpeed Insights.
+- **Production is deployed from the CLI, not from GitHub** (the Vercel project is not connected to the repo). Pushing to `main` does not redeploy; run the deploy command.
+- **Still open:** Rich Results Test and Schema.org Validator on the live URLs (Rahid or me with a public tool), Sanity project and the `/admin` flow, Urdu proofreading, the open facts, Search Console, Easypaisa retailer registration, the custom domain.
