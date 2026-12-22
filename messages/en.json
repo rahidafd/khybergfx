@@ -278,7 +278,7 @@
   },
   "Prices": {
     "metaTitle": "Prices for printing and design in Peshawar",
-    "metaDescription": "Starting prices for business cards, mugs, panaflex, ID cards, document printing, CVs, composing, online apply and design. Pay by cash, Easypaisa, JazzCash or bank transfer.",
+    "metaDescription": "Starting prices for business cards, mugs, panaflex, ID cards, printing, CVs, composing, online apply and design. Pay by cash, Easypaisa, JazzCash or bank.",
     "title": "Prices",
     "lead": "Starting prices in rupees, for printing, forms and design. We confirm the final price before we print.",
     "stamp": "Proof on WhatsApp before we print",
@@ -292,8 +292,8 @@
     "officialExtra": "The official fee is extra and paid separately."
   },
   "OnlineApply": {
-    "metaTitle": "Online apply in Peshawar: NTS, ETEA, KPPSC, FPSC and more",
-    "metaDescription": "We fill in and submit online applications for NTS, ETEA, KPPSC, FPSC, university admissions, domicile, police jobs and Army jobs. Rs 500 service fee plus the official fee.",
+    "metaTitle": "Online apply in Peshawar: NTS, ETEA, KPPSC",
+    "metaDescription": "We fill in and submit online applications for NTS, ETEA, KPPSC, FPSC, admissions, domicile and police or Army jobs. Rs 500 service fee plus the official fee.",
     "title": "Online apply and forms",
     "lead": "We fill in and submit your online application. Bring your documents, your own phone and your own email.",
     "portalsTitle": "Forms we handle",
@@ -328,7 +328,7 @@
     "ask": "Ask about my form on WhatsApp"
   },
   "Design": {
-    "metaTitle": "Logo and social media design for clients across Pakistan",
+    "metaTitle": "Logo and social media design across Pakistan",
     "metaDescription": "Logo Rs 2,500, 6 social media posts Rs 2,500, 12 Facebook posts Rs 4,500. Finished files sent on WhatsApp or email, anywhere in Pakistan.",
     "title": "Design for clients across Pakistan",
     "lead": "Logos and social media posts. We send the finished files on WhatsApp or email, so you can be anywhere.",
@@ -344,8 +344,8 @@
     "ask": "Ask about design on WhatsApp"
   },
   "Easypaisa": {
-    "metaTitle": "Easypaisa transfers and bill payments help in Sufaid Dheri",
-    "metaDescription": "Help with Easypaisa transfers and bill payments at Khyber Graphics, Sufaid Dheri, Peshawar. Official charges only. We never ask for your PIN or OTP. An independent shop, not a bank.",
+    "metaTitle": "Easypaisa transfer and bill help in Peshawar",
+    "metaDescription": "Help with Easypaisa transfers and bill payments in Sufaid Dheri. Official charges only. We never ask for your PIN or OTP. Independent shop, not a bank.",
     "title": "Easypaisa help at the shop",
     "lead": "We help you with money transfers and bill payments. You pay the official charges only.",
     "helpTitle": "What we help with",
@@ -394,7 +394,7 @@
   },
   "Contact": {
     "metaTitle": "Contact Khyber Graphics in Sufaid Dheri, Peshawar",
-    "metaDescription": "Shop #5, Mohallah Landi Kandi Bazar, Sufaid Dheri, Peshawar 25001. Open every day, 9 AM to 9:30 PM. WhatsApp or call 0332 9307788.",
+    "metaDescription": "Shop #5, Mohallah Landi Kandi Bazar, Sufaid Dheri, Peshawar 25001, Pakistan. Open every day, 9 AM to 9:30 PM. WhatsApp or call 0332 9307788.",
     "title": "Visit or contact the shop",
     "lead": "Message us on WhatsApp, call, or come to the shop. We are open every day.",
     "addressTitle": "Address",
@@ -450,12 +450,12 @@
   },
   "NotFound": {
     "title": "This page is not here",
-    "body": "The link may be old, or the page has not been built yet.",
+    "body": "The link may be old or mistyped.",
     "home": "Go to the home page"
   },
   "Credits": {
     "metaTitle": "Photo credits",
-    "metaDescription": "Where the stock photos on this site come from, and who took them.",
+    "metaDescription": "Where the stock photos on this site come from and who took them. They are decoration, not photos of our work.",
     "title": "Photo credits",
     "lead": "The photos on this site are free stock photos from Pexels. They are decoration. They are not photos of our work or of our shop.",
     "photo": "Photo used on",

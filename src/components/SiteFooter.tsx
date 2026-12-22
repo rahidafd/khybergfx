@@ -49,7 +49,7 @@ export async function SiteFooter() {
                 href={links.whatsapp(t("Actions.greeting"))}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={t("Actions.whatsappLabel")}
+                aria-label={`${t("Actions.whatsappLabel")}, ${business.phone.display}`}
               >
                 <WhatsAppIcon className="text-accent" />
                 <span lang="en" className="figure">{business.phone.display}</span>

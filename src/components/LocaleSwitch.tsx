@@ -25,7 +25,7 @@ export function LocaleSwitch({
       hrefLang={isUrdu ? "ur-PK" : "en-PK"}
       lang={isUrdu ? "ur" : "en"}
       dir={isUrdu ? "rtl" : "ltr"}
-      aria-label={ariaLabel}
+      aria-label={`${label}: ${ariaLabel}`}
       className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-control px-3 text-fg underline decoration-border decoration-1 underline-offset-4 hover:decoration-fg ${
         isUrdu ? "text-lead" : "text-body"
       }`}

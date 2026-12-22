@@ -53,11 +53,11 @@ export async function RateGroup({ group, detail = false }: { group: GroupKey; de
         return (
           <li key={s.slug} className="pt-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 px-4 pt-3">
-              <h4 className="text-h3">
+              <h3 className="text-h3">
                 <Link href={s.href} className="text-fg underline decoration-border underline-offset-4 hover:decoration-fg">
                   {t(`items.${s.slug}.name`)}
                 </Link>
-              </h4>
+              </h3>
               {turnaround ? <p className="text-small text-muted">{turnaround}</p> : null}
             </div>
             <ul>

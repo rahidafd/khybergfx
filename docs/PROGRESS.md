@@ -16,7 +16,8 @@ Update this file and commit before ending every session.
 | 4.1 Copy | Waiting on Rahid | Urdu proofreading. English copy is already from the brief. |
 | 5.1 Blog and admin | Built, waiting on Rahid | Branch `phase-5/blog` (from `phase-4/images`). Sanity schemas, embedded Studio at `/admin`, blog pages, RSS, sitemap, webhook. Needs a Sanity project: see `docs/sanity-setup.md`. |
 | 6.1 SEO strategy | Done, needs Rahid's answers | Branch `phase-6/seo` (from `phase-5/blog`). Five topic clusters in `docs/seo/topic-clusters.md`; raw research in `docs/seo/research-2026-12-22.md`. |
-| 4 (rest), 5.2+, 6.2, 7, 8 | Not started | See the plan. |
+| 7 Quality gate | Done except 3 items | Branch `phase-7/quality` (from `phase-6/seo`). Gates, Lighthouse, link, schema and Urdu 375 px checks run; fixes committed. Open: `/admin` publish flow (needs Sanity), Rich Results Test and canonical re-check (need a public URL), Rahid's approval, production deploy. |
+| 4 (rest), 5.2+, 6.2, 8 | Not started | See the plan. |
 
 ## Findings from 0.1 (2026-12-21)
 - **Stack:** one static HTML file (`khyber-graphics.html`, 352 lines, about 186 KB with the logo inlined as base64). No framework, no `package.json`, no build step. So the plan's "rebuild in Next.js" path applies, not a migration.
@@ -131,3 +132,46 @@ Update this file and commit before ending every session.
 - **claude-seo plugin:** cloned to a scratch folder, read (install scripts, hooks, cluster and plan skills, privacy file, hosts). No telemetry, no hidden hosts, hooks are protective. **Not installed**: it adds a Python hook on every file read and write and about 20 packages, needs Python 3.11 to 3.14 (this machine has 3.12.0rc3), and its live-data features have nothing to read until Search Console has data. I used its method by hand. Plan: install only the markdown skills in Phase 8, no hooks, after asking Rahid.
 - **Rahid's to do (blocks the matching posts):** confirm panaflex per square foot; the unit for document printing Rs 10, 15 and 30; what really happens to customers' CNICs and documents (for the "is it safe" post); whether the shop charges anything on top of Easypaisa's official charge and the exact charges page URL; the language mix (English plus Roman Urdu for how-tos, Urdu script for a short list); the Google Business Profile link.
 - **Next (6.2):** the `blog-pipeline` skill, the first 10 post briefs and 3 drafts saved as drafts in Sanity (needs the Sanity project), and Search Console setup (Rahid verifies the domain).
+
+## Findings from 7 (2026-12-22)
+**Gates (final code):** `npm run build` and `npm run lint` pass; sloplint 0 FAIL, 0 WARN (2 dismissed, as before); anti-slop-gate PASS (38 files); contrast-gate PASS (30 pairs); no dashes in the messages.
+
+**Lighthouse 13.9.1, mobile, against the production build on localhost** (installed in a scratch folder, not in the project; Rahid approved the download):
+
+| Page | Perf | A11y | Best practices | SEO |
+|---|---|---|---|---|
+| /en | 98 | 100 | 100 | 92 |
+| /en/prices | 99 | 100 | 100 | 92 |
+| /ur (3 runs) | 91 to 96 | 100 | 100 | 92 |
+| /ur/services/mugs | 93 | 100 | 100 | 92 |
+| /ur/contact | 99 | 100 | 100 | 92 |
+| /ur/blog | 98 | 100 | 100 | 92 |
+Earlier run of 8 pages: perf 85 to 99. The one 85 (Urdu home) was noise plus a heavy first load; repeat runs gave 91 to 96. Urdu pages are the slowest (total blocking time 250 to 370 ms, driven by Nastaliq text layout); still above 90 but the one to watch. LCP 0.8 to 1.1 s, CLS 0 to 0.02.
+- **SEO 92 is a local-test artifact.** The only failing audit is `canonical`: Lighthouse sees the canonical (`https://khybergfx.vercel.app/...`) differ from `http://localhost:3100/...`. It should read 100 on the real domain. **Re-check after the production deploy.**
+
+**Fixed in this phase**
+- Page titles over 70 characters (online apply, design, Easypaisa, both languages) shortened to about 60 to 64; descriptions over 160 trimmed (online apply, Easypaisa, Prices, both languages as needed); Credits description lengthened.
+- Contact page description now uses the exact agreed address string (`..., Peshawar 25001, Pakistan`).
+- Accessibility: the language switch and the footer WhatsApp link now include their visible text in the accessible name (label-in-name); Prices group headings no longer skip a heading level (h4 became h3).
+- Security headers added in `next.config.ts` (portable, not Vercel-only): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`. No Content-Security-Policy yet: Next inlines scripts and the Studio needs its own, so it is a separate, tested step.
+- 404 wording: "The link may be old or mistyped."
+
+**Checked, no problems**
+- Crawl of all 47 URLs (sitemap plus extras): 45 return 200, bad addresses return 404; every page has one h1, a canonical that matches its address, hreflang pairs, an og:image, no images without alt, `lang` `en-PK` or `ur-PK`, `dir=rtl` on every Urdu page, unique titles and descriptions, no broken internal links.
+- 72 WhatsApp links: all go to `wa.me/923329307788` with correct encoding (prefilled message text decodes; the 4 bare links on Home and Contact carry no text on purpose); every `tel:` link is the shop number or the Easypaisa helpline (3737, 042-111-003-737). The form's generated link was tested in 3.2.
+- Phone `0332 9307788` and address printed consistently on every page.
+- JSON-LD: 66 blocks parse; LocalBusiness (name, address, geo, hours, phone, sameAs) and Service on the service pages. Blog Article, BreadcrumbList and FAQPage markup was seen only on sample posts.
+- Urdu at 375 px: all 21 Urdu pages, no horizontal overflow, `dir=rtl`.
+- `robots.txt` blocks `/admin`; `/admin` and wrong-language posts are `noindex`.
+
+**Not done, and why**
+- **Rich Results Test and Schema.org Validator:** they need a public URL. The preview is behind Vercel login. Run them on the production URL after launch (or on a public preview).
+- **`/admin` publish flow end to end:** needs the Sanity project (docs/sanity-setup.md).
+- **Unmatched addresses (for example `/en/nope`) return 404 but their server HTML is an empty shell;** the styled 404 appears once JavaScript runs. This is how Next 16 handles them with the language folder as the root layout. I tried the experimental `global-not-found` file; it changed nothing, so I removed it. Search engines that render JavaScript see the page; the status is 404 either way.
+- **Wrong-language or unknown blog slugs** render the 404 page with `noindex` but status 200 (streamed pages with Cache Components), noted in 5.1.
+- **Real-user performance:** Lighthouse is a lab run on this machine. Check Search Console or PageSpeed Insights after launch.
+
+**Before production (Rahid)**
+1. Sanity project, so the publish flow can be tested.
+2. Urdu proofreading (4.1) and the open facts (panaflex unit, document printing unit, Easypaisa charges page URL, Google review link and Business Profile, About tone).
+3. Approve the preview, then I deploy to production (not done, and not done without Rahid's yes). The custom domain comes later: change `SITE_URL` in `src/lib/business.ts` and the Sanity CORS and webhook addresses together.
