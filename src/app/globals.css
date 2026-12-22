@@ -16,8 +16,8 @@
 
   --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
   --font-body: var(--font-public-sans), "Segoe UI", sans-serif;
-  --font-ur-display: var(--font-nastaliq), var(--font-naskh), serif;
-  --font-ur-body: var(--font-naskh), "Noto Sans Arabic", serif;
+  --font-ur-display: var(--font-nastaliq), var(--font-naskh), "Geeza Pro", "Segoe UI", Tahoma, serif;
+  --font-ur-body: var(--font-naskh), "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;
   /* Latin text inside Urdu pages (address, phone, the "English" switch). */
   --font-latin: var(--font-public-sans), "Segoe UI", sans-serif;
 
