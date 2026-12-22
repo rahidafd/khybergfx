@@ -12,7 +12,9 @@ Update this file and commit before ending every session.
 | 2 Design direction | Done | Branch `phase-2/direction`. `DESIGN.md` locked: direction A "Rate card". |
 | 3.1 Foundation | Done | Branch `phase-3/foundation`. Next.js 16.5 app beside the old page; `/en` and `/ur` build as static pages. |
 | 3.2 Pages | Done | Branch `phase-3/pages` (from `phase-3/foundation`). Home, services hub and 10 service pages, Prices, Online apply, Design, Easypaisa, About, Contact, Reviews, all in English and Urdu. |
-| 4–8 | Not started | See the plan. |
+| 4.2 Images | Done | Branch `phase-4/images` (from `phase-3/pages`). 12 Pexels stock photos in marked slots, plus a credits page. |
+| 4.1 Copy | Waiting on Rahid | Urdu proofreading. English copy is already from the brief. |
+| 4 (rest), 5–8 | Not started | See the plan. |
 
 ## Findings from 0.1 (2026-12-21)
 - **Stack:** one static HTML file (`khyber-graphics.html`, 352 lines, about 186 KB with the logo inlined as base64). No framework, no `package.json`, no build step. So the plan's "rebuild in Next.js" path applies, not a migration.
@@ -96,3 +98,13 @@ Update this file and commit before ending every session.
 - **Google review link:** set `googleReviewUrl` in `src/lib/business.ts` when Rahid has it; also add the Business Profile to `sameAs`.
 - **"Why people choose us" copy** on About restates Rahid's words (fast, quality, on time, private). Check the tone.
 - Not pushed and not deployed. Ask before pushing the branch or running `npx vercel deploy` for a preview.
+
+## Findings from 4.2 (2026-12-22)
+- **Photos:** 12 free stock photos from Pexels, chosen by hand, cropped to 4:3 and saved as WebP at 960×720 (2 to 22 KB each, about 140 KB in total) in `public/images/stock/<name>.webp`. They sit on the 10 service pages, Online apply and Design, beside the heading from 768 px and below it on phones. Home, Prices, About, Contact and the rest have none: the rate card leads, and nothing sits under an "our work" heading.
+- **Honesty rules kept:** empty `alt` (decoration), no captions, no text over images, no photo of a person's face, and `/credits` says plainly they are stock and not our work. Each photo sits in a `data-slot="photo-<name>"` box (`src/components/Photo.tsx`). To swap in a real photo, replace the file and its entry in `src/lib/credits.json`.
+- **Credits:** `src/lib/credits.json` (photographer, Pexels page, license) feeds the new `/en/credits` and `/ur/credits` pages, linked from the footer and the sitemap. Pexels does not require credit, but the plan asked for it.
+- **Portable:** images use `next/image` with `unoptimized`, so no image service is needed (Cloudflare Pages works). No runtime API calls.
+- **Cropping note:** four photos are tall originals (posters, ID cards, letterhead, document printing); the crops were checked on a contact sheet. Posters and Online apply needed a hand-set crop.
+- **Not done:** the plan's "one React Bits signature effect on Home" is skipped on purpose. `DESIGN.md` makes the stamp the one signature moment, and a second effect would break its "one orchestrated moment per page" rule. Say if you want one anyway.
+- **Gates:** build, lint, sloplint (0 FAIL) and anti-slop-gate pass. Browser pane: Mug printing at 1280 px, Online apply in Urdu at 375 px, Credits at 375 px.
+- **Rahid:** Say if any photo feels wrong for a service (the ID card photo shows event lanyards with blurred sample text; the flyers photo shows "Conference program" brochures). Real photos of the shop and work replace these when you have them.

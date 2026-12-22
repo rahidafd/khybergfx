@@ -16,6 +16,7 @@ const pages = [
   "/about",
   "/contact",
   "/reviews",
+  "/credits",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

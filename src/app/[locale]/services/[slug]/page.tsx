@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { hasPhoto, Photo } from "@/components/Photo";
 import { RateRow } from "@/components/RateRow";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Link } from "@/i18n/navigation";
@@ -64,7 +65,11 @@ async function ServiceContent({ params }: { params: PageProps<"/[locale]/service
           }),
         )}
       />
-      <PageHeader title={name} lead={intro}>
+      <PageHeader
+        title={name}
+        lead={intro}
+        photo={hasPhoto(slug) ? <Photo name={slug} priority /> : undefined}
+      >
         <WhatsAppButton label={t("page.ask", { name })} message={t(`items.${slug}.wa`)} />
       </PageHeader>
 

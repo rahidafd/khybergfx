@@ -18,7 +18,8 @@
     "footerLabel": "Site pages",
     "about": "About",
     "design": "Design",
-    "reviews": "Reviews"
+    "reviews": "Reviews",
+    "credits": "Photo credits"
   },
   "Locale": {
     "switchTo": "اردو",
@@ -450,5 +451,18 @@
     "title": "This page is not here",
     "body": "The link may be old, or the page has not been built yet.",
     "home": "Go to the home page"
+  },
+  "Credits": {
+    "metaTitle": "Photo credits",
+    "metaDescription": "Where the stock photos on this site come from, and who took them.",
+    "title": "Photo credits",
+    "lead": "The photos on this site are free stock photos from Pexels. They are decoration. They are not photos of our work or of our shop.",
+    "photo": "Photo used on",
+    "by": "Photographer",
+    "source": "Source",
+    "viewOn": "View on Pexels",
+    "license": "Pexels License",
+    "licenseText": "All photos are used under the Pexels License, which allows free use. We cropped them to a standard shape and converted them to WebP.",
+    "replace": "When we have real photos of the shop and our work, they will replace these."
   }
 }

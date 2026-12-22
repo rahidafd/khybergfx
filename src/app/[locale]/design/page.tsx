@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/PageHeader";
+import { Photo } from "@/components/Photo";
 import { RateRow } from "@/components/RateRow";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import type { Locale } from "@/i18n/routing";
@@ -31,7 +32,7 @@ export default async function DesignPage() {
           }),
         )}
       />
-      <PageHeader title={t("title")} lead={t("lead")}>
+      <PageHeader title={t("title")} lead={t("lead")} photo={<Photo name="design" priority />}>
         <WhatsAppButton label={t("ask")} message={s("items.design.wa")} />
       </PageHeader>
 

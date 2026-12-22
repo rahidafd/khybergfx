@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/PageHeader";
+import { Photo } from "@/components/Photo";
 import { RateRow } from "@/components/RateRow";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Link } from "@/i18n/navigation";
@@ -32,7 +33,7 @@ export default async function OnlineApplyPage() {
           }),
         )}
       />
-      <PageHeader title={t("title")} lead={t("lead")}>
+      <PageHeader title={t("title")} lead={t("lead")} photo={<Photo name="online-apply" priority />}>
         <WhatsAppButton label={t("ask")} message={s("items.online-apply.wa")} />
       </PageHeader>
 

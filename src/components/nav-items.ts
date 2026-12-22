@@ -14,4 +14,5 @@ export const footerExtraItems = [
   { key: "design", href: "/design" },
   { key: "about", href: "/about" },
   { key: "reviews", href: "/reviews" },
+  { key: "credits", href: "/credits" },
 ] as const;
