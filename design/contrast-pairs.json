@@ -130,5 +130,53 @@
     "fg": "#ef675c",
     "bg": "#211817",
     "size": "large"
+  },
+  {
+    "el": "light: open-now dot (success) on paper",
+    "fg": "#0b7643",
+    "bg": "#faf6f1",
+    "size": "large"
+  },
+  {
+    "el": "light: closed-now dot (warning) on paper",
+    "fg": "#9d6300",
+    "bg": "#faf6f1",
+    "size": "large"
+  },
+  {
+    "el": "light: form error (accent-ink) on paper",
+    "fg": "#ac0311",
+    "bg": "#faf6f1",
+    "size": "normal"
+  },
+  {
+    "el": "light: input border (muted) on paper",
+    "fg": "#685653",
+    "bg": "#faf6f1",
+    "size": "large"
+  },
+  {
+    "el": "dark: open-now dot (success) on paper",
+    "fg": "#65c98c",
+    "bg": "#17100e",
+    "size": "large"
+  },
+  {
+    "el": "dark: closed-now dot (warning) on paper",
+    "fg": "#e9b452",
+    "bg": "#17100e",
+    "size": "large"
+  },
+  {
+    "el": "dark: form error (accent-ink) on paper",
+    "fg": "#f6857a",
+    "bg": "#17100e",
+    "size": "normal"
+  },
+  {
+    "el": "dark: input border (muted) on paper",
+    "fg": "#b5a89f",
+    "bg": "#17100e",
+    "size": "large"
   }
 ]

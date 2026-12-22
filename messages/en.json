@@ -15,7 +15,10 @@
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
     "menu": "Menu",
-    "footerLabel": "Site pages"
+    "footerLabel": "Site pages",
+    "about": "About",
+    "design": "Design",
+    "reviews": "Reviews"
   },
   "Locale": {
     "switchTo": "اردو",
@@ -41,9 +44,407 @@
     "since": "Printing, forms and design in Sufaid Dheri since February 2020."
   },
   "Home": {
+    "metaTitle": "Khyber Graphics | Printing and Design in Peshawar",
+    "metaDescription": "Printing, online forms and graphic design in Sufaid Dheri, Peshawar. Business cards, panaflex, mugs, CVs and Urdu composing, with prices up front. Order on WhatsApp.",
     "title": "Printing and forms in Sufaid Dheri",
     "lead": "Ask the price on WhatsApp. We send a proof before we print.",
-    "draft": "This is the new site under construction. The full home page arrives in the next step."
+    "hoursBase": "Open every day, 9 AM to 9:30 PM",
+    "open": "Open now, until 9:30 PM",
+    "closed": "Closed now. We open at 9 AM.",
+    "quickTitle": "Most asked prices",
+    "quickLink": "See every price",
+    "groupsTitle": "What we do",
+    "rateTitle": "Rate card",
+    "rateLead": "Starting prices in rupees. We confirm the final price before we print.",
+    "stamp": "Proof on WhatsApp before we print",
+    "howTitle": "How to order",
+    "howLead": "Four steps, and most of them happen on WhatsApp.",
+    "steps": [
+      {
+        "title": "Send your request",
+        "text": "Tell us what you need on WhatsApp, by phone, or at the shop."
+      },
+      {
+        "title": "Share your files",
+        "text": "Send your text, logo or photos on WhatsApp, or ask us to make the design."
+      },
+      {
+        "title": "Approve the proof and price",
+        "text": "Check the proof, confirm the price and the day, then we print."
+      },
+      {
+        "title": "Collect it",
+        "text": "Pick up at the shop. Design work comes as files on WhatsApp or email."
+      }
+    ],
+    "mapTitle": "Find the shop",
+    "mapLead": "Sufaid Dheri, Peshawar. Open every day, 9 AM to 9:30 PM.",
+    "orderTitle": "Send us your order",
+    "orderLead": "Fill in a few details. Your message opens in WhatsApp, ready for you to send."
+  },
+  "Common": {
+    "from": "from",
+    "askPrice": "Ask for a price on WhatsApp",
+    "officialOnly": "Official charges only",
+    "plusOfficial": "plus the official fee",
+    "whatsappUs": "Message us on WhatsApp",
+    "allServices": "All services",
+    "allPrices": "All prices and options",
+    "howToOrder": "How to order",
+    "turnaround": "How long it takes",
+    "perPage": "per page"
+  },
+  "Services": {
+    "metaTitle": "Printing, forms and design services in Peshawar",
+    "metaDescription": "Business cards, mugs, panaflex, ID cards, document printing, CVs, composing, online apply forms and design, with starting prices. Sufaid Dheri, Peshawar.",
+    "title": "Services",
+    "lead": "Everything we do, in groups. Each page has the price and what to send.",
+    "groups": {
+      "print": {
+        "name": "Printing and gifts",
+        "text": "Business cards, mugs, panaflex, ID cards, flyers, letterheads, posters and everyday document printing.",
+        "link": "See printing services"
+      },
+      "forms": {
+        "name": "Online apply and forms",
+        "text": "We fill in and submit online applications. We also make CVs and type documents in English and Urdu.",
+        "link": "See online apply"
+      },
+      "easypaisa": {
+        "name": "Easypaisa",
+        "text": "Help with money transfers and bill payments. You pay the official charges only.",
+        "link": "See Easypaisa help"
+      },
+      "design": {
+        "name": "Design for clients across Pakistan",
+        "text": "Logos and social media posts, sent as files on WhatsApp or email.",
+        "link": "See design packages"
+      }
+    },
+    "page": {
+      "metaTitle": "{name} in Peshawar",
+      "priceHeading": "Price",
+      "turnaroundHeading": "How long it takes",
+      "sendHeading": "What to send",
+      "send": [
+        "What you want printed: a file, a photo or the text.",
+        "How many you need.",
+        "The size, if it matters.",
+        "The day you need it."
+      ],
+      "proof": "We send a proof on WhatsApp before we print. Printed work is collected at the shop.",
+      "ask": "Ask about {name} on WhatsApp",
+      "orderLink": "How ordering works",
+      "metaDescription": "{name} in Peshawar. Starting prices and what to send."
+    },
+    "items": {
+      "flyers-brochures": {
+        "name": "Flyers and brochures",
+        "note": "",
+        "intro": "Flyers and brochures for shops, events and offices. Tell us the size, the quantity and what goes on them, and we reply with a price on WhatsApp.",
+        "wa": "Hello Khyber Graphics, I would like a price for flyers or brochures.",
+        "options": {
+          "base": "Flyers and brochures"
+        }
+      },
+      "business-cards": {
+        "name": "Business cards",
+        "note": "for 1,000 cards",
+        "intro": "Business cards with your name, number and logo. Send your details or your own design and we send a proof before we print.",
+        "turnaround": "Usually ready in 3 days.",
+        "wa": "Hello Khyber Graphics, I would like to order business cards.",
+        "options": {
+          "base": "1,000 business cards"
+        }
+      },
+      "letterhead": {
+        "name": "Letterhead",
+        "note": "",
+        "intro": "Letterheads for your business papers. Tell us your details and how many sheets you need, and we reply with a price on WhatsApp.",
+        "wa": "Hello Khyber Graphics, I would like a price for letterheads.",
+        "options": {
+          "base": "Letterhead"
+        }
+      },
+      "posters": {
+        "name": "Posters",
+        "note": "",
+        "intro": "Posters for shops, events and notices. Tell us the size and how many, and we reply with a price on WhatsApp.",
+        "wa": "Hello Khyber Graphics, I would like a price for posters.",
+        "options": {
+          "base": "Posters"
+        }
+      },
+      "mugs": {
+        "name": "Mug printing",
+        "note": "simple mug",
+        "intro": "Printed mugs for gifts and shops. Choose a simple mug, an inner colour mug or a magic mug.",
+        "turnaround": "Usually ready in 3 days.",
+        "wa": "Hello Khyber Graphics, I would like to order printed mugs.",
+        "options": {
+          "simple": "Simple mug",
+          "inner": "Inner colour mug",
+          "magic": "Magic mug"
+        }
+      },
+      "document-printing": {
+        "name": "Document printing",
+        "note": "a page, black and white, one side",
+        "intro": "Printing for assignments, forms, reports and office papers. Send the file on WhatsApp or bring it to the shop.",
+        "turnaround": "Usually ready the same day.",
+        "wa": "Hello Khyber Graphics, I would like to get a document printed.",
+        "options": {
+          "bw": "Black and white, one side",
+          "bw2": "Black and white, both sides",
+          "colour": "Colour, one side"
+        }
+      },
+      "id-cards": {
+        "name": "ID card printing",
+        "note": "simple card",
+        "intro": "ID cards for staff, students and members. Choose a simple card or a PVC card.",
+        "turnaround": "Usually ready in 1 day.",
+        "wa": "Hello Khyber Graphics, I would like to order ID cards.",
+        "options": {
+          "simple": "Simple card",
+          "pvc": "PVC card"
+        }
+      },
+      "panaflex": {
+        "name": "Panaflex",
+        "note": "per square foot",
+        "intro": "Panaflex banners for shops, events and offices. The price is per square foot, so a bigger banner costs more.",
+        "turnaround": "Usually ready in 4 days.",
+        "wa": "Hello Khyber Graphics, I would like a panaflex banner.",
+        "options": {
+          "base": "Panaflex, per square foot"
+        }
+      },
+      "online-apply": {
+        "name": "Online apply",
+        "note": "service fee per application",
+        "intro": "We fill in and submit online forms for jobs, tests and admissions.",
+        "turnaround": "Usually ready the same day.",
+        "wa": "Hello Khyber Graphics, I need help with an online application.",
+        "options": {
+          "fee": "Service fee per application"
+        }
+      },
+      "cv-resume": {
+        "name": "CV or resume",
+        "note": "simple CV, 2 printed copies",
+        "intro": "A CV or resume written up and printed, with 2 printed copies. Choose a simple CV or a professional CV.",
+        "turnaround": "Usually ready the same day.",
+        "wa": "Hello Khyber Graphics, I would like a CV made.",
+        "options": {
+          "simple": "Simple CV, 2 printed copies",
+          "pro": "Professional CV, 2 printed copies"
+        }
+      },
+      "composing": {
+        "name": "Composing",
+        "note": "a page, English",
+        "intro": "Typing and composing of letters, applications and documents, in English or Urdu. Priced per page.",
+        "turnaround": "Usually ready the same day.",
+        "wa": "Hello Khyber Graphics, I would like some typing done.",
+        "options": {
+          "english": "English, per page",
+          "urdu": "Urdu, per page"
+        }
+      },
+      "easypaisa": {
+        "name": "Easypaisa help",
+        "note": "transfers and bill payments",
+        "intro": "Help with Easypaisa transfers and bill payments.",
+        "wa": "Hello Khyber Graphics, I need help with an Easypaisa transfer or bill payment.",
+        "options": {
+          "base": "Transfers and bill payments"
+        }
+      },
+      "design": {
+        "name": "Design",
+        "note": "logo, social posts, Facebook posts",
+        "intro": "Logos and social media posts for clients across Pakistan.",
+        "wa": "Hello Khyber Graphics, I would like a design (logo or posts).",
+        "options": {
+          "logo": "Logo, 2 rounds of changes",
+          "social": "Social media posts, 6 posts",
+          "facebook": "Facebook posts, 12 posts"
+        }
+      }
+    }
+  },
+  "Prices": {
+    "metaTitle": "Prices for printing and design in Peshawar",
+    "metaDescription": "Starting prices for business cards, mugs, panaflex, ID cards, document printing, CVs, composing, online apply and design. Pay by cash, Easypaisa, JazzCash or bank transfer.",
+    "title": "Prices",
+    "lead": "Starting prices in rupees, for printing, forms and design. We confirm the final price before we print.",
+    "stamp": "Proof on WhatsApp before we print",
+    "payTitle": "How to pay",
+    "pay": [
+      "Cash at the shop, when you collect your order.",
+      "Easypaisa or JazzCash transfer to the shop's number.",
+      "Bank transfer. Ask us for the details on WhatsApp."
+    ],
+    "pickup": "Printed work is collected at the shop. We do not deliver. Design work comes as files on WhatsApp or email.",
+    "officialExtra": "The official fee is extra and paid separately."
+  },
+  "OnlineApply": {
+    "metaTitle": "Online apply in Peshawar: NTS, ETEA, KPPSC, FPSC and more",
+    "metaDescription": "We fill in and submit online applications for NTS, ETEA, KPPSC, FPSC, university admissions, domicile, police jobs and Army jobs. Rs 500 service fee plus the official fee.",
+    "title": "Online apply and forms",
+    "lead": "We fill in and submit your online application. Bring your documents, your own phone and your own email.",
+    "portalsTitle": "Forms we handle",
+    "portals": [
+      "NTS",
+      "ETEA",
+      "KPPSC",
+      "FPSC",
+      "University admissions",
+      "Domicile",
+      "Police jobs",
+      "Army jobs"
+    ],
+    "feeTitle": "What it costs",
+    "feeLead": "Our service fee is Rs 500 for each application. The government or test fee is separate and is paid at the official rate.",
+    "official": "Official fee",
+    "officialText": "Paid at the official rate",
+    "checkTitle": "Bring with you",
+    "checklist": [
+      "Your CNIC",
+      "Photos",
+      "Degrees and marksheets",
+      "Domicile, if the form asks for it",
+      "Your own phone number",
+      "Your own email address"
+    ],
+    "ownNote": "Use your own phone number and email. The portal sends codes and results to them, so they must be yours and not the shop's.",
+    "privacy": "We keep your documents private.",
+    "more": "Need a CV or a typed document for the form?",
+    "moreCv": "CV or resume",
+    "moreComposing": "Composing",
+    "ask": "Ask about my form on WhatsApp"
+  },
+  "Design": {
+    "metaTitle": "Logo and social media design for clients across Pakistan",
+    "metaDescription": "Logo Rs 2,500, 6 social media posts Rs 2,500, 12 Facebook posts Rs 4,500. Finished files sent on WhatsApp or email, anywhere in Pakistan.",
+    "title": "Design for clients across Pakistan",
+    "lead": "Logos and social media posts. We send the finished files on WhatsApp or email, so you can be anywhere.",
+    "packagesTitle": "Packages",
+    "howTitle": "How it works",
+    "steps": [
+      "Message us about your business and what you want.",
+      "We send the design as a file.",
+      "Ask for changes. A logo includes 2 rounds of changes.",
+      "Get your final files on WhatsApp or email."
+    ],
+    "payNote": "Pay by Easypaisa, JazzCash or bank transfer.",
+    "ask": "Ask about design on WhatsApp"
+  },
+  "Easypaisa": {
+    "metaTitle": "Easypaisa transfers and bill payments help in Sufaid Dheri",
+    "metaDescription": "Help with Easypaisa transfers and bill payments at Khyber Graphics, Sufaid Dheri, Peshawar. Official charges only. We never ask for your PIN or OTP. An independent shop, not a bank.",
+    "title": "Easypaisa help at the shop",
+    "lead": "We help you with money transfers and bill payments. You pay the official charges only.",
+    "helpTitle": "What we help with",
+    "help": [
+      "Money transfers",
+      "Bill payments"
+    ],
+    "chargesTitle": "Charges",
+    "charges": "You pay the official charges and nothing extra. Easypaisa publishes its charges on its own website.",
+    "chargesLink": "Easypaisa's official website",
+    "safeTitle": "Keep your account safe",
+    "safe": "Our staff will never ask for your PIN or OTP. Do not tell them to anyone, at this shop or anywhere else.",
+    "helplineTitle": "If something goes wrong",
+    "helpline": "Easypaisa helpline:",
+    "complaint": "If you have a complaint that Easypaisa has not settled, you can write to the State Bank of Pakistan at",
+    "disclaimer": "Khyber Graphics is an independent shop, not a bank.",
+    "ask": "Ask about Easypaisa help on WhatsApp"
+  },
+  "About": {
+    "metaTitle": "About Khyber Graphics, a print shop in Sufaid Dheri",
+    "metaDescription": "Khyber Graphics is a printing and design shop in Sufaid Dheri, Peshawar, open since February 2020. Quick work, done properly, on time, and private.",
+    "title": "About Khyber Graphics",
+    "lead": "A printing and design shop in Sufaid Dheri, Peshawar. We opened in February 2020.",
+    "aimTitle": "What we aim for",
+    "aims": [
+      {
+        "title": "Quick",
+        "text": "Many jobs are usually ready the same day. Others take a few days, and we tell you which before you start."
+      },
+      {
+        "title": "Done properly, on time",
+        "text": "You see a proof on WhatsApp and agree the price before we print."
+      },
+      {
+        "title": "Private",
+        "text": "People bring us their CNICs and degrees for online forms. We keep your documents private."
+      }
+    ],
+    "workTitle": "How we work",
+    "work": [
+      "Printed work is collected at the shop. We do not deliver.",
+      "Design work comes as files on WhatsApp or email, for clients anywhere in Pakistan.",
+      "You pay in cash when you collect, or by Easypaisa, JazzCash or bank transfer."
+    ],
+    "visit": "Visit or contact the shop"
+  },
+  "Contact": {
+    "metaTitle": "Contact Khyber Graphics in Sufaid Dheri, Peshawar",
+    "metaDescription": "Shop #5, Mohallah Landi Kandi Bazar, Sufaid Dheri, Peshawar 25001. Open every day, 9 AM to 9:30 PM. WhatsApp or call 0332 9307788.",
+    "title": "Visit or contact the shop",
+    "lead": "Message us on WhatsApp, call, or come to the shop. We are open every day.",
+    "addressTitle": "Address",
+    "hoursTitle": "Hours",
+    "phoneTitle": "WhatsApp and phone",
+    "mapTitle": "Map",
+    "orderTitle": "Send us your order",
+    "orderLead": "Fill in a few details. Your message opens in WhatsApp, ready for you to send.",
+    "payNote": "Cash at the shop when you collect, or Easypaisa, JazzCash or bank transfer."
+  },
+  "Map": {
+    "show": "Show map",
+    "title": "Map showing Khyber Graphics in Sufaid Dheri, Peshawar"
+  },
+  "Reviews": {
+    "metaTitle": "Reviews of Khyber Graphics",
+    "metaDescription": "Read and write reviews of Khyber Graphics on Google. We do not copy reviews onto this site.",
+    "title": "Reviews",
+    "lead": "Real reviews live on Google, where anyone can read them. We do not copy them here.",
+    "askTitle": "Review us on Google",
+    "askText": "Been to the shop? A review helps the next customer. Please write only about work we did for you.",
+    "button": "Review us on Google",
+    "buttonMaps": "Find the shop on Google Maps",
+    "howTo": "Open the shop on Google Maps, tap Reviews, then Write a review.",
+    "later": "When customers have written reviews, we will list them here with links to the originals."
+  },
+  "Form": {
+    "head": "Your order details",
+    "required": "* Required fields",
+    "name": "Your name",
+    "phone": "Phone number",
+    "phoneExample": "03XX XXXXXXX",
+    "service": "What do you need?",
+    "choose": "Choose a service",
+    "quantity": "Quantity",
+    "quantityExample": "For example 100",
+    "neededBy": "Needed by",
+    "neededHint": "We will confirm availability.",
+    "details": "A few details",
+    "detailsExample": "Size, colours, language or anything else we should know",
+    "submit": "Send order on WhatsApp",
+    "note": "Nothing is sent until you tap Send in WhatsApp.",
+    "ready": "Your message is ready. Review it in WhatsApp, then tap Send.",
+    "readyLink": "Open your order in WhatsApp",
+    "noscript": "This form needs JavaScript. To place an order,",
+    "noscriptLink": "message us directly on WhatsApp.",
+    "errName": "Enter your name.",
+    "errPhone": "Enter a valid phone number, such as 03329307788.",
+    "errQuantity": "Enter a whole quantity from 1 to 1,000,000, or leave it blank.",
+    "errDate": "Choose today or a future date, or leave it blank.",
+    "errBoth": "Enter your name and phone number to continue.",
+    "errCheck": "Check the highlighted fields to continue."
   },
   "NotFound": {
     "title": "This page is not here",

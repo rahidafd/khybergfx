@@ -62,3 +62,37 @@ export function localBusinessJsonLd(locale: string, description: string) {
 export function jsonLdScript(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
 }
+
+/**
+ * Service JSON-LD for one service page. The provider points at the
+ * LocalBusiness in the layout. An Offer is added only when the brief has a
+ * price (never an invented one).
+ */
+export function serviceJsonLd(args: {
+  locale: string;
+  path: string;
+  name: string;
+  description: string;
+  fromPrice: number | null;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: args.name,
+    description: args.description,
+    url: `${SITE_URL}/${args.locale}${args.path}`,
+    provider: { "@id": `${SITE_URL}/#business` },
+    areaServed: { "@type": "City", name: "Peshawar" },
+    ...(args.fromPrice !== null && {
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "PKR",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          priceCurrency: "PKR",
+          minPrice: args.fromPrice,
+        },
+      },
+    }),
+  };
+}

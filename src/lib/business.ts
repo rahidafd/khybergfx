@@ -38,3 +38,16 @@ export const links = {
   directions: `https://www.google.com/maps/dir/?api=1&destination=${business.geo.lat},${business.geo.lng}`,
   map: `https://www.google.com/maps/search/?api=1&query=${business.geo.lat},${business.geo.lng}`,
 };
+
+/**
+ * Direct Google review link (g.page/.../review). TBD in the brief: until
+ * Rahid has it, the Reviews page sends people to the shop on Google Maps.
+ */
+export const googleReviewUrl: string | null = null;
+
+/** Easypaisa details for the safe-wording page (docs/PLAN.md, Phase 4). */
+export const easypaisa = {
+  helpline: { short: "3737", long: "042-111-003-737", tel: "tel:042111003737" },
+  complaints: { host: "sunwai.sbp.org.pk", url: "https://sunwai.sbp.org.pk" },
+  site: "https://www.easypaisa.com.pk",
+} as const;

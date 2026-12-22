@@ -1,10 +1,13 @@
 // Tabler Icons (MIT), outline, 24px grid, 1.75 stroke (DESIGN.md Iconography).
 // Icons are for actions and states only, never decoration.
 import {
+  IconAlertCircle,
   IconBrandFacebook,
   IconBrandInstagram,
   IconBrandWhatsapp,
+  IconCircleCheck,
   IconClock,
+  IconLock,
   IconMapPin,
   IconMenu2,
   IconPhone,
@@ -35,3 +38,6 @@ export const MenuIcon = make(IconMenu2);
 export const CloseIcon = make(IconX);
 export const FacebookIcon = make(IconBrandFacebook);
 export const InstagramIcon = make(IconBrandInstagram);
+export const AlertIcon = make(IconAlertCircle);
+export const LockIcon = make(IconLock);
+export const CheckIcon = make(IconCircleCheck);

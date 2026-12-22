@@ -1,4 +1,4 @@
-// Main navigation. The pages behind these paths are built in Phase 3.2.
+// Main navigation.
 export const navItems = [
   { key: "services", href: "/services" },
   { key: "prices", href: "/prices" },
@@ -8,3 +8,10 @@ export const navItems = [
 ] as const;
 
 export type NavItem = { href: string; label: string };
+
+// Extra pages listed in the footer only.
+export const footerExtraItems = [
+  { key: "design", href: "/design" },
+  { key: "about", href: "/about" },
+  { key: "reviews", href: "/reviews" },
+] as const;

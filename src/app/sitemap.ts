@@ -2,8 +2,21 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/business";
 
-// Add each page here as Phase 3.2 builds it. Blog posts join in Phase 5.
-const pages = [""];
+import { servicePageSlugs } from "@/lib/services";
+
+// Every page of the site. Blog posts join in Phase 5.
+const pages = [
+  "",
+  "/services",
+  ...servicePageSlugs.map((slug) => `/services/${slug}`),
+  "/prices",
+  "/online-apply",
+  "/design",
+  "/easypaisa",
+  "/about",
+  "/contact",
+  "/reviews",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.flatMap((path) =>

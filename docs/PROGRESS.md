@@ -11,7 +11,7 @@ Update this file and commit before ending every session.
 | 1 Business brief with Rahid | Done | Branch `phase-1/brief`. `docs/business-brief.md` filled in; `docs/audit-business.md` lists Rahid's outside-the-site actions. Small open items below. |
 | 2 Design direction | Done | Branch `phase-2/direction`. `DESIGN.md` locked: direction A "Rate card". |
 | 3.1 Foundation | Done | Branch `phase-3/foundation`. Next.js 16.5 app beside the old page; `/en` and `/ur` build as static pages. |
-| 3.2 Pages | Next | See the plan. |
+| 3.2 Pages | Done | Branch `phase-3/pages` (from `phase-3/foundation`). Home, services hub and 10 service pages, Prices, Online apply, Design, Easypaisa, About, Contact, Reviews, all in English and Urdu. |
 | 4–8 | Not started | See the plan. |
 
 ## Findings from 0.1 (2026-12-21)
@@ -30,7 +30,7 @@ Update this file and commit before ending every session.
 6. Before Phase 7: ask Rahid whether to install `puppeteer-core` so Hallmark's `sloplint --render` tier can run.
 7. ~~Phase 2.~~ Done on 2026-12-21. See `DESIGN.md`.
 8. ~~Phase 3.1.~~ Done on 2026-12-21. See "Findings from 3.1".
-9. Phase 3.2 (pages, Sonnet) in a fresh session: the full Home (replace the placeholder in `src/app/[locale]/page.tsx`), services hub and service pages, Pricing, Online Apply, Design services, Easypaisa, About, Contact, Reviews. Port the WhatsApp order form from `khyber-graphics.html`. Add each page to `src/app/sitemap.ts` and give it `pageAlternates()` metadata. The nav already links to `/services`, `/prices`, `/online-apply`, `/easypaisa` and `/contact`, which 404 until then.
+9. ~~Phase 3.2.~~ Done on 2026-12-22. See "Findings from 3.2". Original brief: the full Home (replace the placeholder in `src/app/[locale]/page.tsx`), services hub and service pages, Pricing, Online Apply, Design services, Easypaisa, About, Contact, Reviews. Port the WhatsApp order form from `khyber-graphics.html`. Add each page to `src/app/sitemap.ts` and give it `pageAlternates()` metadata. The nav already links to `/services`, `/prices`, `/online-apply`, `/easypaisa` and `/contact`, which 404 until then.
 10. Before production: ask Rahid before switching the live site. The Vercel project is **not connected to GitHub** (deploys come from the CLI), and its settings say framework "Other" with output `.`, which is how the old page is served. `vercel.json` on this branch overrides both (`nextjs`, `.next`), so any deploy from this branch builds the Next.js app. Previews: `npx vercel deploy` (never `--prod` without Rahid's yes). Previews sit behind Vercel's login (Deployment Protection); check them with `npx vercel curl /en --deployment <url>`.
     - 2026-12-21 preview of 3.1: https://khybergfx-cyp68pnud-rahidullahafd111-5255s-projects.vercel.app (Ready; production unchanged).
 11. Rahid (Phase 4.1): proofread the Urdu in `messages/ur.json`. It was written in 3.1 for the menu, footer and action bar and has not been checked by a native reader.
@@ -76,3 +76,23 @@ Update this file and commit before ending every session.
 - **Checked in the Browser pane** at 1280, 1024 and 375 px, light and dark, English and Urdu. The pane slows CSS transitions, so the menu sheet looked half-open in screenshots; its end state is correct.
 - **Not done:** the Google Business Profile link (still TBD in the brief) is not in `sameAs`. Urdu fonts are not preloaded (`preload: false`), so Urdu pages swap fonts on first load; revisit in Phase 7 if Lighthouse flags it.
 - **Local dev:** `npm install`, then `npm run dev` and open `http://localhost:3000`. The old page still opens with `python -m http.server 8000`.
+
+## Findings from 3.2 (2026-12-22)
+- **Pages (all `/en` and `/ur`, in `sitemap.ts` with `pageAlternates()`):** Home; `/services` hub (4 groups); `/services/[slug]` for flyers-brochures, business-cards, letterhead, posters, mugs, document-printing, id-cards, panaflex, cv-resume, composing (Service JSON-LD, pre-filled WhatsApp message each); `/prices`; `/online-apply`; `/design`; `/easypaisa`; `/about`; `/contact`; `/reviews`. Online apply and design also carry Service JSON-LD. Easypaisa has none on purpose.
+- **Home (6 sections):** hero with the client-side "Open now" line (Asia/Karachi, 9 AM to 9:30 PM; the server paints the plain hours) and four most-asked prices beside it → the three groups → rate card with the one stamp (lands once, 240 ms, only when JS runs and motion is allowed) → how to order (the 4 real steps; step 4 is pickup or files, no delivery) → map that loads only on tap → order docket. Rating line, work gallery, reviews and blog teasers are left out until real content exists.
+- **Data:** services, options and prices are in `src/lib/services.ts` (numbers, from the brief); all text is in `messages/*.json` under `Services.items.<slug>`. Missing prices show "Ask for a price on WhatsApp" (flyers, letterhead, posters). Turnaround lines say "Usually ready…", never "same day".
+- **Order docket:** `OrderForm` is the port of the old form (same validation and wording, `aria-invalid`, `role="alert"`, "Nothing is sent until you tap Send in WhatsApp"). The message the shop receives is always in English; the page around it is localized. Used on Home and Contact.
+- **Reviews page:** no reviews or rating shown. Its button goes to Google Maps until `googleReviewUrl` in `src/lib/business.ts` is set (the direct "write a review" link is still TBD).
+- **SEO:** `pageMetadata()` (`src/lib/page-meta.ts`) sets title, description, canonical, hreflang, Open Graph and Twitter per page. Next replaces the layout's `openGraph` whole, so the share image is repeated from `public/brand/share.png` (a copy of the generated one).
+- **Footer:** now also lists Design, About and Reviews. The header nav is unchanged.
+- **Gates:** `npm run build` and `npm run lint` pass. sloplint: 0 FAIL, 0 WARN (2 dismissed 41, noted in `globals.css`). anti-slop-gate: PASS. contrast-gate: PASS on 30 pairs (8 added for the status dots, form error and input border). No dashes in page copy.
+- **Checked in the Browser pane** at 1280 and 375 px, English and Urdu, light and dark: Home, Prices, a service page, Online apply, Easypaisa and Contact (form validation and the WhatsApp URL checked in the page; map loads on tap). No horizontal overflow at 375 px. Not every page was viewed in both languages and both widths; the rest were rendered by the build only.
+- **Dev note:** `/services/[slug]` wraps its `params` read in `<Suspense>` to satisfy the dev-time instant-navigation check; the build prerenders every slug in full anyway.
+
+### Open items for Rahid (non-blocking)
+- **Urdu (Phase 4.1):** all new Urdu in `messages/ur.json` is unchecked by a native reader. Things to look at: "از" before prices, "Rs 1,800" kept in Latin figures, "ریٹ کارڈ", "نمونہ" for "proof", the Easypaisa page wording, and the Urdu WhatsApp messages.
+- **Panaflex** is shown as "per square foot" (brief: confirm). **Document printing** shows all three prices "per page"; the brief says "Rs 15 for both sides" without a unit, so confirm.
+- **Easypaisa charges link** goes to `https://www.easypaisa.com.pk` (the home page). Swap it for the exact charges page once confirmed (`easypaisa.site` in `src/lib/business.ts`).
+- **Google review link:** set `googleReviewUrl` in `src/lib/business.ts` when Rahid has it; also add the Business Profile to `sameAs`.
+- **"Why people choose us" copy** on About restates Rahid's words (fast, quality, on time, private). Check the tone.
+- Not pushed and not deployed. Ask before pushing the branch or running `npx vercel deploy` for a preview.

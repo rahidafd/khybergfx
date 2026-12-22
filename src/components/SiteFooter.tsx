@@ -2,13 +2,13 @@ import { getTranslations } from "next-intl/server";
 import { business, links } from "@/lib/business";
 import { ClockIcon, FacebookIcon, InstagramIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 import { NavLinks } from "./NavLinks";
-import { navItems } from "./nav-items";
+import { footerExtraItems, navItems } from "./nav-items";
 
 // Name, address and phone are printed exactly as in the business brief,
 // in English on both languages, so they match Google and Facebook.
 export async function SiteFooter() {
   const t = await getTranslations();
-  const items = navItems.map((item) => ({ href: item.href, label: t(`Nav.${item.key}`) }));
+  const items = [...navItems, ...footerExtraItems].map((item) => ({ href: item.href, label: t(`Nav.${item.key}`) }));
   const row = "flex items-start gap-3";
 
   return (
